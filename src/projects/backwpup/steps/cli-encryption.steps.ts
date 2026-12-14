@@ -59,7 +59,9 @@ Then(
 /**
  * That neither command left its temporary file beside the backup — `<archive>.encrypted` or
  * `<archive>.decrypted` — which a completed command renames away and a clean refusal never writes.
- * Some refusals do leave one (a key of the wrong length), and no scenario sends those.
+ * Some refusals do — a decrypt with a hex key that is not 16, 24 or 32 bytes, an encrypt whose key
+ * the stream rejects (a stored key that is not 64 hex, a key file that is not an RSA public key) —
+ * and no scenario sends them.
  */
 Then(
   "nothing is left beside the {word} backup",

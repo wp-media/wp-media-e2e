@@ -71,7 +71,8 @@ async function backupPath(
  *  - `{oldest log}`, `{newest log}` — the log the first or the latest run the history records wrote;
  *  - `{private folder}` — the scenario's own folder on the site, relative to the directory WP-CLI
  *    runs in, as the site itself resolves both;
- *  - `{encryption key}`, `{another encryption key}` — two hex keys drawn for the scenario;
+ *  - `{encryption key}`, `{another encryption key}` — two AES-256 hex keys drawn for the scenario;
+ *  - `{AES-128 key}` — a hex key drawn for it, of AES-128's 16 bytes, which `backup-encrypt` refuses;
  *  - `{public key file}`, `{private key file}` — an RSA key pair drawn for it, its two halves
  *    placed in the private folder;
  *  - `{path from the log folder to the marker file}` — a path out of BackWPup's log folder to the
@@ -101,6 +102,7 @@ export function commandPlaceholders(scope: CommandScope): PlaceholderResolvers {
       "another encryption key",
       () => Promise.resolve(keys.hexKey("another encryption key")),
     ],
+    ["AES-128 key", () => Promise.resolve(keys.hexKey("AES-128 key"))],
     ["public key file", () => keys.publicKeyFile()],
     ["private key file", () => keys.privateKeyFile()],
     [

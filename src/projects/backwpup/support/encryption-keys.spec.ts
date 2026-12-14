@@ -41,12 +41,30 @@ function pairs(): {
 }
 
 test.describe("ScenarioKeys.hexKey", () => {
-  // AES-256: the length BackWPup's settings generate, and one both commands accept.
-  test("draws 64 hex characters for each name", () => {
+  // AES-256: the length BackWPup's settings generate, and the only one backup-encrypt accepts.
+  test("draws 64 hex characters for the encryption key and another encryption key", () => {
     const keys = new ScenarioKeys(folder());
-    for (const name of HEX_KEY_NAMES) {
-      expect(keys.hexKey(name)).toMatch(/^[0-9a-f]{64}$/);
-    }
+    expect(keys.hexKey("encryption key")).toMatch(/^[0-9a-f]{64}$/);
+    expect(keys.hexKey("another encryption key")).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  // A real AES key, of the length backup-encrypt refuses since it takes AES-256 keys only.
+  test("draws 32 hex characters for the AES-128 key", () => {
+    expect(new ScenarioKeys(folder()).hexKey("AES-128 key")).toMatch(
+      /^[0-9a-f]{32}$/,
+    );
+  });
+
+  test("asks the draw for the bytes each name holds", () => {
+    const asked: number[] = [];
+    const keys = new ScenarioKeys(folder(), pairs().generate, (bytes) => {
+      asked.push(bytes);
+      return `key-${String(asked.length)}`;
+    });
+    keys.hexKey("encryption key");
+    keys.hexKey("another encryption key");
+    keys.hexKey("AES-128 key");
+    expect(asked).toEqual([32, 32, 16]);
   });
 
   test("keeps a key the same for the rest of the scenario", () => {
@@ -55,11 +73,10 @@ test.describe("ScenarioKeys.hexKey", () => {
   });
 
   // "The wrong key" only means something if it differs from the right one.
-  test("never draws the same key for the two names", () => {
+  test("never draws the same key for two names", () => {
     const keys = new ScenarioKeys(folder());
-    expect(keys.hexKey("encryption key")).not.toBe(
-      keys.hexKey("another encryption key"),
-    );
+    const drawn = HEX_KEY_NAMES.map((name) => keys.hexKey(name));
+    expect(new Set(drawn).size).toBe(HEX_KEY_NAMES.length);
   });
 
   // Randomness never repeats in practice, so the guard is exercised with a draw that does.

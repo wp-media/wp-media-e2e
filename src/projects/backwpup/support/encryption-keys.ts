@@ -6,12 +6,15 @@ import { promisify } from "node:util";
  *
  * **Random, and never written in a feature.** A key spelled out in a feature would be the same in
  * every run and in the repository; these are drawn fresh for each scenario and reach a command only
- * through a placeholder — `{encryption key}`, `{another encryption key}`, `{public key file}`,
- * `{private key file}` — and `describeCli` hides a `--key=` value again in any failure message.
+ * through a placeholder — `{encryption key}`, `{another encryption key}`, `{AES-128 key}`,
+ * `{public key file}`, `{private key file}` — and `describeCli` hides a `--key=` value again in any
+ * failure message.
  *
- * - **Hex keys** are 64 hex characters — 32 bytes, AES-256, the length BackWPup's own settings
- *   generate. The plugin never checks a key's length: one that does not come out as 16, 24 or 32
- *   bytes crashes `backup-encrypt`, a plugin bug no scenario steps on.
+ * - **Hex keys** are 64 hex characters — 32 bytes, AES-256: the only length `backup-encrypt` and the
+ *   Encryption panel accept, and the one the panel generates. `{AES-128 key}` is the exception, 32 hex
+ *   characters (16 bytes): a real AES key of another length, for a scenario proving that refusal.
+ *   `backup-decrypt` checks no length; one that is not 16, 24 or 32 bytes leaves an empty
+ *   `<archive>.decrypted` behind, a plugin bug no scenario steps on.
  * - **The RSA pair** is 2048-bit, its public half as SPKI PEM and its private half as PKCS#8 PEM — the
  *   forms measured to round-trip through both commands. Its files are placed in the scenario's
  *   private folder, which only the identity site commands run as may enter, and go when it goes.
@@ -19,21 +22,31 @@ import { promisify } from "node:util";
  * Nothing is made until a placeholder asks, so a scenario naming none costs nothing.
  */
 
-/** The hex keys a scenario can name, in its placeholders' words. */
-export const HEX_KEY_NAMES = [
-  "encryption key",
-  "another encryption key",
-] as const;
+/**
+ * The hex keys a scenario can name, in its placeholders' words, and the bytes in each: AES-256's 32,
+ * but AES-128's 16 for the one only a refusal uses.
+ */
+export const HEX_KEY_BYTES = {
+  "encryption key": 32,
+  "another encryption key": 32,
+  "AES-128 key": 16,
+} as const;
 
-/** One of {@link HEX_KEY_NAMES}. */
-export type HexKeyName = (typeof HEX_KEY_NAMES)[number];
+/** One of the names in {@link HEX_KEY_BYTES}. */
+export type HexKeyName = keyof typeof HEX_KEY_BYTES;
 
-/** The bytes in each hex key: AES-256's 32. */
-const HEX_KEY_BYTES = 32;
+/** Every name in {@link HEX_KEY_BYTES}. */
+export const HEX_KEY_NAMES = Object.keys(
+  HEX_KEY_BYTES,
+) as readonly HexKeyName[];
 
-/** Draws one hex key of {@link HEX_KEY_BYTES} random bytes. */
-function drawHexKey(): string {
-  return randomBytes(HEX_KEY_BYTES).toString("hex");
+/**
+ * Draws one hex key of random bytes.
+ *
+ * @param bytes - how many bytes it holds; it is twice as many hex characters.
+ */
+function drawHexKey(bytes: number): string {
+  return randomBytes(bytes).toString("hex");
 }
 
 /** The key pair's files, by their names in the private folder. */
@@ -72,8 +85,8 @@ export class ScenarioKeys {
   /** How the key pair is made — {@link generatePemKeyPair}, unless a test says otherwise. */
   private readonly generate: () => Promise<PemKeyPair>;
 
-  /** How a hex key is drawn — at random, unless a test says otherwise. */
-  private readonly draw: () => string;
+  /** How a hex key of so many bytes is drawn — at random, unless a test says otherwise. */
+  private readonly draw: (bytes: number) => string;
 
   /** Each hex key drawn so far, by name. */
   private readonly hex = new Map<HexKeyName, string>();
@@ -84,12 +97,12 @@ export class ScenarioKeys {
   /**
    * @param folder - the scenario's private folder.
    * @param generate - how to make the key pair.
-   * @param draw - how to draw a hex key.
+   * @param draw - how to draw a hex key of so many bytes.
    */
   constructor(
     folder: KeyFolder,
     generate: () => Promise<PemKeyPair> = generatePemKeyPair,
-    draw: () => string = drawHexKey,
+    draw: (bytes: number) => string = drawHexKey,
   ) {
     this.folder = folder;
     this.generate = generate;
@@ -97,15 +110,16 @@ export class ScenarioKeys {
   }
 
   /**
-   * A hex key, drawn the first time it is named and the same for the rest of the scenario — and never
-   * the same as the other one, since a scenario decrypting with "the wrong key" means a different one.
+   * A hex key of its name's length, drawn the first time it is named and the same for the rest of the
+   * scenario — and never the same as another, since a scenario decrypting with "the wrong key" means
+   * a different one.
    */
   hexKey(name: HexKeyName): string {
     let key = this.hex.get(name);
     if (key === undefined) {
       const drawn = new Set(this.hex.values());
       do {
-        key = this.draw();
+        key = this.draw(HEX_KEY_BYTES[name]);
       } while (drawn.has(key));
       this.hex.set(name, key);
     }

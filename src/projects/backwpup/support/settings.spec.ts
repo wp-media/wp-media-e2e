@@ -217,7 +217,8 @@ test.describe("saveEncryptionKey", () => {
     );
   });
 
-  // Anything else the panel would store differently, or the commands could not use as it is.
+  // Anything unlike a key the panel generates: 64 lower-case hex, the suite's own rule (the panel
+  // itself also stores upper case).
   for (const [what, key] of [
     ["32 hex characters", "3f".repeat(16)],
     ["upper-case hex", "3F".repeat(32)],
@@ -225,7 +226,7 @@ test.describe("saveEncryptionKey", () => {
     ["not hex", "zz".repeat(32)],
     ["empty", ""],
   ] as const) {
-    test(`refuses a key the panel would not save as it is (${what}), before asking the site`, async () => {
+    test(`refuses a key unlike one the panel generates (${what}), before asking the site`, async () => {
       await expect(saveEncryptionKey(local(), key)).rejects.toThrow(
         /64 lower-case hex characters/,
       );

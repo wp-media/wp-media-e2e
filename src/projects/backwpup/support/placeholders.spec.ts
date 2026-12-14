@@ -204,6 +204,15 @@ test.describe("commandPlaceholders", () => {
     ).not.toBe(first.replace("backup-encrypt", "backup-decrypt"));
   });
 
+  test("names the scenario's AES-128 key: 32 hex characters, unlike either AES-256 key", async () => {
+    const scope = scopeOf();
+    const short = await fill("backup-encrypt a.tar --key={AES-128 key}", scope);
+    expect(short).toMatch(/^backup-encrypt a\.tar --key=[0-9a-f]{32}$/);
+    expect(await fill("backup-encrypt a.tar --key={AES-128 key}", scope)).toBe(
+      short,
+    );
+  });
+
   test("names the key pair's files inside the scenario's private folder", async () => {
     expect(
       await fill(

@@ -174,7 +174,8 @@ the plugin allocates or names is written in braces and read when the command run
 | `{oldest log}` / `{newest log}` | the log of the first / latest run in the backup history |
 | `{path to the oldest backup}` / `{path to the newest backup}` | that archive as a path from WP-CLI's working directory (the WP root) — how `backup-encrypt` / `backup-decrypt` take one |
 | `{private folder}` | the scenario's own folder on the site, relative to WP-CLI's working directory |
-| `{encryption key}` / `{another encryption key}` | two hex keys drawn for the scenario |
+| `{encryption key}` / `{another encryption key}` | two AES-256 hex keys (64 characters) drawn for the scenario |
+| `{AES-128 key}` | a 32-character hex key drawn for it, which `backup-encrypt` refuses |
 | `{public key file}` / `{private key file}` | an RSA pair drawn for it, placed in the private folder |
 | `{path from the log folder to the marker file}` | a path out of BackWPup's log folder to the `markers` file, proved on the site to lead there |
 

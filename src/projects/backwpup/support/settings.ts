@@ -121,7 +121,7 @@ export const ENCRYPTION_OPTIONS = {
   archiveEncryption: "backwpup_archiveencryption",
 } as const;
 
-/** A key as the Encryption panel generates one: 64 hex characters, AES-256. */
+/** A key as the Encryption panel generates one: 64 lower-case hex characters, AES-256. */
 const PANEL_KEY = /^[0-9a-f]{64}$/;
 
 /**
@@ -129,16 +129,17 @@ const PANEL_KEY = /^[0-9a-f]{64}$/;
  * symmetric key given and the jobs' own archive encryption left off.
  *
  * The panel's handler (`EncryptionSettingUpdater::update()`) stores three site options: the type,
- * `backwpup_archiveencryption` — whether every job encrypts its own archives — and the key, hex, cut
- * to 64 characters. Archive encryption is stored **off**: on, each job would encrypt what it makes
- * with this key, so a scenario's backup would arrive encrypted already — and foreground runs have
- * been measured dying of a memory limit the job sets itself while it is on. All three are read back
- * by a second request, since the one that wrote them answers from its own cache; the key is compared
- * on the site, and no message ever quotes it. They go with the plugin's footprint.
+ * `backwpup_archiveencryption` — whether every job encrypts its own archives — and, with the type
+ * symmetric, the key, refused unless it is exactly 64 hex characters. Archive encryption is stored
+ * **off**: on, each job would encrypt what it makes with this key, so a scenario's backup would arrive
+ * encrypted already — and foreground runs have been measured dying of a memory limit the job sets
+ * itself while it is on. All three are read back by a second request, since the one that wrote them
+ * answers from its own cache; the key is compared on the site, and no message ever quotes it. They go
+ * with the plugin's footprint.
  *
  * @param transport - the site to configure. BackWPup Pro must be installed and past activation.
  * @param key - the key to save: 64 lower-case hex characters.
- * @throws {@link Error} if the key is not one the panel would save as it is, if PHP failed, or if
+ * @throws {@link Error} if the key is unlike one the panel generates, if PHP failed, or if
  * the site does not hold all three afterwards.
  */
 export async function saveEncryptionKey(
