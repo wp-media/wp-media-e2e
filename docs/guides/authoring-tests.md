@@ -125,6 +125,27 @@ the scenario's saved login included (measured: the admin bar in the page). **`pa
 (the main file's mtime, `support/install-time.ts`), read by the page-cache premise: a `cached@` older
 than it is a copy an earlier run left, never this install's.
 
+**`plugins`** (the shared `PluginsPage`), **`removal`** ([`pages/removal.page.ts`](../../src/projects/wp-rocket/pages/removal.page.ts))
+and **`settings`** ([`pages/settings.page.ts`](../../src/projects/wp-rocket/pages/settings.page.ts)) are
+page objects; **`turnedOn`** holds the names of the settings a step turned on, for the step that reads
+them back. `removal` exists because WP Rocket's Deactivate link opens a modal ("Facing an issue?")
+instead of navigating, which the shared `PluginsPage.deactivate` would wait on forever; it handles
+the modal when WP Rocket shows it (a snooze, which its uninstall deletes, hides it) and the plain
+navigation when not, and the shared `delete` takes over once the plugin is inactive. `settings` drives
+the licensed screen (the dummy licence renders every tab) and finds the switches itself
+(`pendingToggles`: enabled, not on, named `wp_rocket_settings[<name>]`, with a label that has room),
+instead of listing them, so a switch a build adds is turned on too. Its traps, measured: the click
+goes to the label, or to its `.wpr-radio` wrapper where the label has no box (the CDN switch);
+a "parent" switch (Combine JavaScript) unchecks itself until the button of the warning right after
+its field is pressed; the CNAME list starts with one row the script builds, the model row sits beside
+it; WP Rocket stores Combine JavaScript off when Delay JavaScript is on
+([`support/settings-readback.ts`](../../src/projects/wp-rocket/support/settings-readback.ts)). Under the
+dummy licence Remove Unused CSS and RocketCDN are disabled on the screen and left alone. Playwright's
+actions have no timeout by default: every click in these objects passes its own. The page objects'
+locators are held to markup captured from a real build
+([`pages/locator-contract.spec.ts`](../../src/projects/wp-rocket/pages/locator-contract.spec.ts),
+`__fixtures__/`).
+
 WP Rocket's debug log: within 2 min of a deactivation, a PHP-FPM worker may log two `include(): Failed
 to open stream` warnings per request for the deleted `wp-rocket-config/<host>.php` (WP Rocket tests it
 with `realpath()`, answered from PHP's realpath cache): warnings, never failures; back-to-back WP Rocket
@@ -326,7 +347,11 @@ object (Pro's deep link, Free's upload); the command is
   and the files and rows it left are removed. Needs a real site. A drained scenario gets neither hook.
 - `@mobile`: The mobile device profile (viewport + screen + `isMobile` + `hasTouch` + mobile UA +
   DPR). Untagged stays desktop.
-- `@smoke`: Scaffolding/smoke scenarios; `--grep @smoke`.
+- `@smoke`: Scaffolding/smoke scenarios; `--grep @smoke`. For WP Rocket it also selects the `@noauth`
+  scaffolding feature; the smoke features ported from the previous suite are tagged `@wp-rocket @smoke
+  @plugin`, never `@noauth`, so CI's `@noauth` job does not run them.
+- `@requires-clean-imagify`: WP Rocket: Imagify is uninstalled first (it changes WP Rocket's settings
+  screen); a site without it costs one WP-CLI call.
 - `@free` / `@pro`: Edition scoping, automatic in an edition-ful cell: a `pro` cell skips `@free` and
   vice versa.
 - `@visual`: Visual-regression scenarios; `--grep @visual`, run in the Playwright container ([README →

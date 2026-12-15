@@ -57,7 +57,7 @@ src/
 └── projects/
     ├── products.ts      # the one product list; products.spec.ts guards it
     └── <product>/       # config/ (<product>.config.ts + sites*.json), fixtures.ts, features/, pages/
-                         #   (BackWPup), steps/, support/ (product-specific WP-CLI, residue, debug-log presets, …)
+                         #   (BackWPup, WP Rocket), steps/, support/ (product-specific WP-CLI, residue, debug-log presets, …)
 orchestrator/            # runs cells in loops (layout: Phase 0.5 plan §5; design: §4)
 docker/                  # local WordPress for the `docker` transport
 docker/ssh-cells/        # SSH twins of the cells (Ubuntu 24.04, apache/nginx, sudo)
@@ -201,7 +201,7 @@ generation fails.
 Shared: `site` (throws without a pool: tag `@noauth` instead), `edition` (throws in editionless
 cells), `boundSite`, `pluginArtifact(role)` (`.slug`, `.zipPath`), automatic `releaseBoundSite` and
 `drainGate`, and overrides of `context` (watches the site's lost requests), `baseURL`, `storageState`
-and the device options. WP Rocket adds `visitor` and `pageCache`; BackWPup page objects and scenario
+and the device options. WP Rocket adds `visitor`, `pageCache`, `turnedOn` and the page objects `plugins`, `removal` and `settings`; BackWPup page objects and scenario
 state. What each does:
 [authoring-tests.md → Fixtures](docs/guides/authoring-tests.md#fixtures-srccommonfixturests). Traps:
 

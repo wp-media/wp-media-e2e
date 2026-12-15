@@ -1,0 +1,1983 @@
+<div class="wpr-wrap wrap">
+	<h1 class="screen-reader-text">WP Rocket Settings</h1><div class="notice notice-info is-dismissible" id="rocket-notice-preload-processing">
+		<p><strong>WP Rocket</strong>: The preload service is now active. After the initial preload it will continue to cache all your pages whenever they are purged. No further action is needed.</p>			<button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button></div><div class="notice notice-success is-dismissible">
+		<p><strong> WP Rocket is good to go! </strong> Your website is already faster.</p>			<button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button></div><div class="notice notice-success hidden" id="rocket-notice-saas-success">
+		<p><strong>WP Rocket</strong>: The LCP element has been optimized, and the images above the fold were excluded from lazyload. The Used CSS of your homepage has been processed.
+			 WP Rocket will continue to generate Used CSS for up to 100 URLs per 60 second(s).<br>To learn more about the process check our <a href="https://docs.wp-rocket.me/article/1688-asynchronous-optimizations?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="622a725a2ce7ed0fb0914056" rel="noopener noreferrer" target="_blank">documentation</a>.</p>				<p>
+									<a class="rocket-dismiss button-primary" href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_ignore&amp;box=saas_success_notice&amp;_wpnonce=0000000000">Dismiss this notice</a>
+					</p>
+			</div><div class="notice notice-error ">
+		<p><strong>WP Rocket</strong>: A custom permalink structure is required for the plugin to work properly. <a href="https://wordpress.test/wp-admin/options-permalink.php">Go to permalinks settings</a></p>			</div><div class="notice notice-info is-dismissible">
+		<p><strong>Would you allow WP Rocket to collect non-sensitive diagnostic data from this website?</strong><br>This would help us to improve WP Rocket for you in the future.</p><p><button class="hide-if-no-js button-rocket-reveal rocket-preview-analytics-data">What info will we collect?</button></p><div class="rocket-analytics-data-container" style="display: none;"><p class="description">Below is a detailed view of all data WP Rocket will collect if granted permission. WP Rocket will never transmit any domain names or email addresses (except for license validation), IP addresses, or third-party API keys.</p><table class="wp-rocket-data-table widefat striped"><tbody><tr><td class="column-primary"><strong>Server type:</strong></td><td><em>Apache</em></td></tr><tr><td class="column-primary"><strong>PHP version number:</strong></td><td><em>8.3</em></td></tr><tr><td class="column-primary"><strong>WordPress version number:</strong></td><td><em>7.1</em></td></tr><tr><td class="column-primary"><strong>WordPress multisite:</strong></td><td><em>false</em></td></tr><tr><td class="column-primary"><strong>Current theme:</strong></td><td><em>Twenty Twenty-Five</em></td></tr><tr><td class="column-primary"><strong>Current site language:</strong></td><td><em>en</em></td></tr><tr><td class="column-primary"><strong>Active plugins:</strong></td><td><em>Plugin names of all active plugins</em></td></tr><tr><td class="column-primary"><strong>Anonymized WP Rocket settings:</strong></td><td><em>Which WP Rocket settings are active</em></td></tr><tr><td class="column-primary"><strong>Anonymized WP Rocket statistics:</strong></td><td><em>How WP Rocket features function and perform.</em></td></tr><tr><td class="column-primary"><strong>WP Rocket license type</strong></td><td><em></em></td></tr></tbody></table></div><p><a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_analytics_optin&amp;value=yes&amp;_wpnonce=0000000000" class="button button-primary">Yes, allow</a> <a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_analytics_optin&amp;value=no&amp;_wpnonce=0000000000" class="button button-secondary">No, thanks</a></p>			<button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button></div>
+	<div class="wpr-body">
+
+		<header class="wpr-Header">
+			<div class="wpr-Header-logo">
+				<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-wprocket-dark.svg" width="163" height="44" alt="Logo WP Rocket" class="wpr-Header-logo-desktop">
+				<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/picto-wprocket-dark.svg" width="28" height="50" alt="Logo WP Rocket" class="wpr-Header-logo-mobile">
+			</div>
+			<div class="wpr-Header-nav">
+				<a href="#dashboard" id="wpr-nav-dashboard" class="wpr-menuItem isActive" aria-current="page">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+		<span class="wpr-menuItem-text">
+			<span class="wpr-menuItem-title">
+				Dashboard											</span>
+			<span class="wpr-menuItem-description">Performance overview</span>
+		</span>
+	</a><a href="#page_cdn" id="wpr-nav-page_cdn" class="wpr-menuItem">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+		<span class="wpr-menuItem-text">
+			<span class="wpr-menuItem-title">
+				Content Delivery											</span>
+			<span class="wpr-menuItem-description">Speed up page delivery</span>
+		</span>
+	</a>	<div class="wpr-menuGroup">
+		<button type="button" id="wpr-nav-group-cache" class="wpr-menuGroup-trigger" aria-expanded="false" aria-controls="wpr-nav-group-cache-items">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+			<span class="wpr-menuItem-text">
+				<span class="wpr-menuItem-title">Cache</span>
+				<span class="wpr-menuItem-description">Content caching</span>
+			</span>
+			<span class="wpr-menuGroup-chevron" aria-hidden="true"></span>
+		</button>
+		<div class="wpr-menuGroup-items" id="wpr-nav-group-cache-items">
+			<div class="wpr-menuGroup-list">
+				<a href="#preload" id="wpr-nav-preload" class="wpr-menuItem wpr-menuItem--sub">
+			Preload			</a><a href="#advanced_cache" id="wpr-nav-advanced_cache" class="wpr-menuItem wpr-menuItem--sub">
+			Cache Rules			</a>			</div>
+		</div>
+	</div>
+		<div class="wpr-menuGroup">
+		<button type="button" id="wpr-nav-group-page_optimization" class="wpr-menuGroup-trigger" aria-expanded="false" aria-controls="wpr-nav-group-page_optimization-items">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+			<span class="wpr-menuItem-text">
+				<span class="wpr-menuItem-title">Page Optimization</span>
+				<span class="wpr-menuItem-description">Image, JavaScript &amp; CSS</span>
+			</span>
+			<span class="wpr-menuGroup-chevron" aria-hidden="true"></span>
+		</button>
+		<div class="wpr-menuGroup-items" id="wpr-nav-group-page_optimization-items">
+			<div class="wpr-menuGroup-list">
+				<a href="#media" id="wpr-nav-media" class="wpr-menuItem wpr-menuItem--sub">
+			Image &amp; Media			</a><a href="#file_optimization" id="wpr-nav-file_optimization" class="wpr-menuItem wpr-menuItem--sub">
+			JavaScript &amp; CSS			</a>			</div>
+		</div>
+	</div>
+		<div class="wpr-menuGroup">
+		<button type="button" id="wpr-nav-group-backend" class="wpr-menuGroup-trigger" aria-expanded="false" aria-controls="wpr-nav-group-backend-items">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+			<span class="wpr-menuItem-text">
+				<span class="wpr-menuItem-title">Backend</span>
+				<span class="wpr-menuItem-description">Database &amp; Heartbeat</span>
+			</span>
+			<span class="wpr-menuGroup-chevron" aria-hidden="true"></span>
+		</button>
+		<div class="wpr-menuGroup-items" id="wpr-nav-group-backend-items">
+			<div class="wpr-menuGroup-list">
+				<a href="#database" id="wpr-nav-database" class="wpr-menuItem wpr-menuItem--sub">
+			Database			</a><a href="#heartbeat" id="wpr-nav-heartbeat" class="wpr-menuItem wpr-menuItem--sub">
+			Heartbeat			</a>			</div>
+		</div>
+	</div>
+		<div class="wpr-menuGroup">
+		<button type="button" id="wpr-nav-group-tools" class="wpr-menuGroup-trigger" aria-expanded="false" aria-controls="wpr-nav-group-tools-items">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+			<span class="wpr-menuItem-text">
+				<span class="wpr-menuItem-title">Tools</span>
+				<span class="wpr-menuItem-description">Tools &amp; Add-ons</span>
+			</span>
+			<span class="wpr-menuGroup-chevron" aria-hidden="true"></span>
+		</button>
+		<div class="wpr-menuGroup-items" id="wpr-nav-group-tools-items">
+			<div class="wpr-menuGroup-list">
+				<a href="#tools" id="wpr-nav-tools" class="wpr-menuItem wpr-menuItem--sub">
+			Tools			</a><a href="#addons" id="wpr-nav-addons" class="wpr-menuItem wpr-menuItem--sub">
+			Add-ons			</a><a href="#cloudflare" id="wpr-nav-cloudflare" class="wpr-menuItem wpr-menuItem--sub wpr-subMenuItem" style="display: none;">
+			Cloudflare			</a><a href="#sucuri" id="wpr-nav-sucuri" class="wpr-menuItem wpr-menuItem--sub wpr-subMenuItem" style="display: none;">
+			Sucuri			</a>			</div>
+		</div>
+	</div>
+		<div class="wpr-menuGroup">
+		<button type="button" id="wpr-nav-group-help" class="wpr-menuGroup-trigger" aria-expanded="false" aria-controls="wpr-nav-group-help-items">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+			<span class="wpr-menuItem-text">
+				<span class="wpr-menuItem-title">Help</span>
+				<span class="wpr-menuItem-description">Support &amp; resources</span>
+			</span>
+			<span class="wpr-menuGroup-chevron" aria-hidden="true"></span>
+		</button>
+		<div class="wpr-menuGroup-items" id="wpr-nav-group-help-items">
+			<div class="wpr-menuGroup-list">
+				<a href="https://wp-rocket.me/contact/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" id="wpr-nav-support" class="wpr-menuItem wpr-menuItem--sub">
+			Support			</a><a href="#tutorials" id="wpr-nav-tutorials" class="wpr-menuItem wpr-menuItem--sub">
+			Tutorials			</a><a href="https://docs.wp-rocket.me/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" id="wpr-nav-documentation" class="wpr-menuItem wpr-menuItem--sub" target="_blank" rel="noopener noreferrer">
+			Documentation					<span class="wpr-menuItem-external" aria-hidden="true"></span>
+			<span class="screen-reader-text">(opens in a new tab)</span>
+			</a><a href="#plugins" id="wpr-nav-plugins" class="wpr-menuItem wpr-menuItem--sub">
+			Our plugins			</a>			</div>
+		</div>
+	</div>
+	<a href="#account" id="wpr-nav-account" class="wpr-menuItem">
+			<span class="wpr-menuItem-icon" aria-hidden="true"></span>
+		<span class="wpr-menuItem-text">
+			<span class="wpr-menuItem-title">
+				Account											</span>
+			<span class="wpr-menuItem-description">License &amp; billing</span>
+		</span>
+	</a>			</div>
+			<div class="wpr-Header-footer">
+				version 3.24.4			</div>
+		</header>
+
+		<section class="wpr-Content isNotFull" data-page="dashboard">
+						
+			<form action="options.php" method="POST" id="wprocket_options">
+				<input type="hidden" name="option_page" value="wprocket"><input type="hidden" name="action" value="update"><input type="hidden" id="_wpnonce" name="_wpnonce" value="0000000000"><input type="hidden" name="_wp_http_referer" value="/wp-admin/options-general.php?page=wprocket">				<div id="dashboard" class="wpr-Page" style="display: block;">
+	<div class="wpr-Page-row wpr-Dashboard">
+		<div class="wpr-Page-col wpr-Dashboard-main">
+				<div class="wpr-Dashboard-main-notice">
+			<div class="wpr-notice">
+				<div class="wpr-notice-container">
+					<div class="wpr-notice-supTitle">Congratulations!</div>
+					<h2 class="wpr-notice-title">
+						WP Rocket is now activated and already working for you.<br>Your website should be loading faster now!					</h2>
+					<div class="wpr-notice-description">
+						To guarantee fast websites, WP Rocket automatically applies 80% of web performance best practices.<br>We also enable options that provide immediate benefits to your website.					</div>
+										<a id="wpr-congratulations-notice" class="wpr-notice-close wpr-icon-close rocket-dismiss" href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_ignore&amp;box=rocket_activation_notice&amp;_wpnonce=0000000000"><span class="screen-reader-text">Dismiss this notice</span></a>
+				</div>
+			</div>
+		</div>
+					<div class="wpr-sectionHeader">
+			<h2 class="wpr-title1 wpr-icon-home">Dashboard</h2>
+		</div>
+
+					<section class="wpr-dash-score wpr-dash-score--disabled">
+	<div class="wpr-dash-section-header">
+		<div class="wpr-dash-section-header__heading">
+			<h3 class="wpr-dash-section-header__title">Rocket Insights Global Score</h3>
+		</div>
+	</div>
+
+	<div class="wpr-dash-banner">
+		<p class="wpr-dash-banner__title">Rocket Insights is unavailable</p>
+		<p class="wpr-dash-banner__text">Performance scores are not available on local sites.</p>
+	</div>
+</section>		</div>
+
+						<aside class="wpr-Dashboard-sidebar">
+			<div class="wpr-Dashboard-sidebar-section wpr-Dashboard-sidebar-section--ribbon">
+	<div class="wpr-Dashboard-sidebar-category">
+	<h3 class="wpr-title2 wpr-Dashboard-sidebar-title">Add-ons</h3>
+	<div class="wpr-addonCard wpr-addonCard--imagify" id="wpr-addonCard-imagify">
+			<button type="button" class="wpr-notice-close wpr-icon-close wpr-addonCard-close" data-card-id="imagify"><span class="screen-reader-text">Dismiss this notice</span></button>
+		<h4 class="wpr-addonCard-title">Make images up to 80% lighter</h4>
+			<img class="wpr-addonCard-image" src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-card.jpg" alt="Comparison between an unoptimized 1.4MB image and the same image optimized with Imagify at 0.4MB" width="266" height="137">
+		<p class="wpr-addonCard-text">
+		<strong class="wpr-addonCard-lead">Give your website an extra speed boost.</strong>
+		Optimize your images in one click with Imagify.					<button type="button" class="wpr-addonCard-toggle" aria-expanded="false" aria-controls="wpr-addonCard-list-imagify" data-label-more="Learn more" data-label-less="Show less">Learn more</button>
+			</p>
+			<ul class="wpr-addonCard-list" id="wpr-addonCard-list-imagify" hidden="">
+							<li><strong>Compress all your images</strong> in one click</li>
+							<li><strong>Convert images</strong> to WebP and Avif</li>
+							<li><strong>Resize your images</strong> on the fly</li>
+							<li>Free plan <strong>includes 20MB/month</strong> (around 200 images)</li>
+					</ul>
+					<a class="wpr-button wpr-addonCard-button" href="https://wordpress.test/wp-admin/admin-post.php?action=install_imagify_from_partner_wp-rocket&amp;_wpnonce=0000000000&amp;_wp_http_referer=http%3A%2F%2Fwordpress.test%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket">Install Imagify</a>
+	</div></div></div><div class="wpr-Dashboard-sidebar-section wpr-Dashboard-sidebar-section--quickActions">
+	<div class="wpr-Dashboard-sidebar-category wpr-Dashboard-sidebar-category--quickActions">
+	<h3 class="wpr-title2 wpr-Dashboard-sidebar-title">Quick Actions</h3>
+	<div class="wpr-quickAction">
+	<h4 class="wpr-quickAction-title">Cache files</h4>
+			<p class="wpr-quickAction-description">Clear and preload all the cache files.</p>
+		<div class="wpr-quickAction-actions">
+					<a class="wpr-quickAction-button" href="https://wordpress.test/wp-admin/admin-post.php?action=purge_cache&amp;type=all&amp;_wp_http_referer=http%3A%2F%2Fwordpress.test%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket%23dashboard&amp;_wpnonce=0000000000">Clear and preload</a>
+			</div>
+</div><div class="wpr-quickAction wpr-quickAction--disabled">
+	<h4 class="wpr-quickAction-title">Used CSS</h4>
+			<p class="wpr-quickAction-description">Clear the used CSS files.</p>
+		<div class="wpr-quickAction-actions">
+					<button type="button" class="wpr-quickAction-button" disabled="">Clear used CSS</button>
+							<div class="wpr-tooltip">
+					<div class="wpr-tooltip-content">Enable Remove Unused CSS to clear Used CSS</div>
+				</div>
+						</div>
+</div><div class="wpr-quickAction">
+	<h4 class="wpr-quickAction-title">Priority elements</h4>
+			<p class="wpr-quickAction-description">Reset stored optimizations related to Automatic Lazy Rendering, Critical Images, Preconnect to External Domains, and Preload Fonts.</p>
+		<div class="wpr-quickAction-actions">
+					<a class="wpr-quickAction-button" href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_clean_performance_hints&amp;_wp_http_referer=http%3A%2F%2Fwordpress.test%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket%23dashboard&amp;_wpnonce=0000000000">Reset</a>
+			</div>
+</div></div></div>		</aside>
+			</div>
+</div><div id="page_cdn" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader wpr-sectionHeader--cdn">
+		<h2 class="wpr-title1 wpr-icon-cdn">Content Delivery</h2>
+		<div class="wpr-cdn-tabs ">
+	<button type="button" class="wpr-cdn-tabs__tab wpr-cdn-tabs__tab--active" data-cdn-driver="rocketcdn" data-title="RocketCDN" data-cdn-mode="RocketCDN Free">
+		RocketCDN		<span class="wpr-cdn-active-label">Active</span>
+	</button>
+
+	<span class="wpr-cdn-tabs__divider"></span>
+
+	<div class="wpr-cdn-tabs__tab-wrapper">
+		<button type="button" class="wpr-cdn-tabs__tab " data-cdn-driver="your-own-cdn" data-title="Your CDN" data-cdn-mode="Other CDN">
+			Other CDN			<span class="wpr-cdn-active-label">Active</span>
+		</button>
+	</div>
+</div>	</div>
+	<div class="wpr-sectionHeader-description wpr-without-padding">
+		Content Delivery speeds up loading time and improves Time to First Byte (TTFB) by serving your website’s files faster.	</div>
+	<div class="wpr-optionHeader your-own-cdn wpr-isHidden">
+	<div class="wpr-optionHeader__title-group">
+		<h3 class="wpr-title2">Your CDN</h3>
+		<div class="wpr-cdn-title-divider"></div>
+<div class="wpr-radio wpr-cdn-mode-toggle">
+	<input type="checkbox" class="wpr-cdn-mode-toggle__input" id="wpr-byocdn-toggle" data-cdn-mode="byocdn">
+	<label for="wpr-byocdn-toggle">
+		<span class="screen-reader-text">Enable Other CDN</span>
+		<span class="wpr-radio-ui" data-l10n-active="On" data-l10n-inactive="Off"></span>
+	</label>
+	</div>	</div>
+	<a href="https://docs.wp-rocket.me/article/42-using-wp-rocket-with-a-cdn/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Content Delivery' &gt; 'Your CDN'" data-wpr_track_button="Need Help" data-wpr_track_context="Content Delivery" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer-fieldset your-own-cdn wpr-isHidden">
+	
+	
+			<div class="wpr-field wpr-field--checkbox wpr-isHidden">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="cdn" class="" name="wp_rocket_settings[cdn]" value="1">
+			<label for="cdn" class="">Enable Content Delivery Network</label>
+					</div>
+
+			</div><div class="wpr-field ">
+	<div class="wpr-field-description-label">
+		CDN CNAME(s)	</div>
+			<div class="wpr-field-description">
+			Specify the CNAME(s) below		</div>
+		<div id="wpr-cnames-list">
+		</div>
+	<div id="wpr-cname-model" class="wpr-isHidden">
+		<div class="wpr-multiple">
+			<div class="wpr-text">
+				<input type="text" name="wp_rocket_settings[cdn_cnames][]" placeholder="Enter a page URL: cdn.example.com">
+			</div>
+			<div class="wpr-select">
+				<select name="wp_rocket_settings[cdn_zone][]">
+					<option value="all">For All Files</option>
+					<option value="css">For CSS</option>
+										<option value="images">For Images</option>
+										<option value="js">For JavaScript</option>
+					<option value="css_and_js">For CSS &amp; JavaScript</option>
+				</select>
+			</div>
+			<button class="wpr-multiple-close hide-if-no-js"></button>
+		</div>
+	</div>
+			<button class="wpr-button wpr-button--purple wpr-icon-plus wpr-button--addMulti">
+			Add CNAME		</button>
+	</div></div><div class="wpr-optionHeader wpr-optionHeader--cdn-driver rocketcdn wpr-cdn-built-in--disabled">
+	<div class="wpr-optionHeader__title-group">
+		<h3 class="wpr-title2 wpr-title2--orange">RocketCDN</h3>
+		<span class="wpr-badge wpr-badge--grey">Free</span>
+		<div class="wpr-cdn-title-divider"></div>
+<div class="wpr-radio wpr-cdn-mode-toggle">
+	<input type="checkbox" class="wpr-cdn-mode-toggle__input" id="wpr-rocketcdn-free-toggle" data-cdn-mode="rocketcdn_free" disabled="disabled">
+	<label for="wpr-rocketcdn-free-toggle">
+		<span class="screen-reader-text">Enable RocketCDN Free</span>
+		<span class="wpr-radio-ui" data-l10n-active="On" data-l10n-inactive="Off"></span>
+	</label>
+		<div class="wpr-tooltip">
+		<div class="wpr-tooltip-content">
+			Renew to use RocketCDN Free.		</div>
+	</div>
+	</div>	</div>
+		
+	<a href="https://docs.wp-rocket.me/article/1307-rocketcdn/?utm_source=wp_plugin&amp;utm_medium=wp_rocket#rocketcdn-free-plan" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Content Delivery' &gt; 'RocketCDN'" data-wpr_track_button="Need Help" data-wpr_track_context="Content Delivery" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="rocketcdn wpr-cdn-built-in--disabled">
+	<div class="wpr-rocketcdn-notice wpr-cdn-expired__notice wpr-field" id="wpr-cdn-licence-banner">
+	<div class="wpr-notice-container wpr-flex">
+		<div class="wpr-notice-70">
+			<p>
+				<strong>Your WP Rocket license has expired</strong>. Renew now to keep using RocketCDN Free.			</p>
+		</div>
+					<a target="_blank" rel="noopener noreferrer" class="wpr-rocketcdn-btn" href="">
+				Renew			</a>
+			</div>
+</div></div>
+
+<div class="wpr-cdn-built-in rocketcdn wpr-cdn-built-in--disabled">
+	<div class="wpr-cdn-status  wpr-cdn-status--expired wpr-cdn-status--paused" data-active-details="Renew now to keep using RocketCDN Free." data-long-details="0" id="wpr_cdn_status_indicator">
+	<div class="wpr-cdn-indicator">
+		<div class="wpr-cdn-indicator__info">
+					</div>
+					<p class="wpr-cdn-indicator__details">
+				Renew now to keep using RocketCDN Free.			</p>
+			</div>
+</div>		<div class="wpr-cdn-built-in__separator"></div>
+	
+	
+	<div class="wpr-cdn-add-page" id="wpr_add_page_component">
+		<div class="wpr-cdn-add-page__input-wrap">
+			<input type="text" id="wpr_cdn_add_page_input" placeholder="Enter a page URL to add to RocketCDN">
+			<button type="button" class="wpr-cdn-add-page__homepage">
+				<span class="wpr-cdn-add-page__icon"></span>
+				ADD HOMEPAGE			</button>
+		</div>
+		<div class="wpr-cdn-add-page__button-wrapper">
+			<button type="button" class="wpr-cdn-add-page__button">
+				<span class="wpr-icon-plus"></span>
+				ADD PAGE			</button>
+			<div class="wpr-tooltip wpr-isHidden">
+				<div class="wpr-tooltip-content">
+					You have reached the limit of 3 free pages.				</div>
+			</div>
+		</div>
+	</div>
+
+	</div><div class="wpr-optionHeader cdn-shared-section wpr-cdn-disabled">
+	<h3 class="wpr-title2">Manage <span class="rocketcdn-driver-js">RocketCDN</span> Exclusions</h3>
+	<a href="https://docs.wp-rocket.me/article/1307-rocketcd/?utm_source=wp_plugin&amp;utm_medium=wp_rocket#exclude-files-from-rocketcdn" target="_blank" rel="noopener noreferrer" data-rocketcdn-url="https://docs.wp-rocket.me/article/1307-rocketcd/?utm_source=wp_plugin&amp;utm_medium=wp_rocket#exclude-files-from-rocketcdn" data-other-cdn-url="https://docs.wp-rocket.me/article/42-using-wp-rocket-with-a-cdn#exclude-files-from-your-cdn" data-wap-prompt="I need help with 'Content Delivery' &gt; 'Manage RocketCDN Exclusions'" data-wpr_track_button="Need Help" data-wpr_track_context="Content Delivery" class="wpr-infoAction wpr-infoAction--help wpr-icon-help exclude-cdn-help-js">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer cdn-shared-section wpr-cdn-exclusions wpr-cdn-disabled">
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--textarea">
+							<label for="cdn_reject_files" class="wpr-field-description-label">Exclude Files from CDN</label>
+										<div class="wpr-field-description">
+					Specify URL(s) of files that should not get served via CDN (one per line).				</div>
+						<div class="wpr-textarea">
+				<textarea id="cdn_reject_files" name="wp_rocket_settings[cdn_reject_files]" placeholder="/wp-content/plugins/some-plugins/(.*).css"></textarea>
+			</div>
+							<div class="wpr-field-description wpr-field-description-helper">
+					The domain part of the URL will be stripped automatically.<br>Use (.*) wildcards to exclude all files of a given file type located at a specific path.				</div>
+					</div>
+	</fieldset>
+</div><div class="wpr-optionHeader rocketcdn rocketcdn-shared-section wpr-cdn-disabled">
+	<h3 class="wpr-title2">Purge <span class="rocketcdn-driver-js">RocketCDN</span> Cache</h3>
+	<a href="https://docs.wp-rocket.me/article/1307-rocketcdn/?utm_source=wp_plugin&amp;utm_medium=wp_rocket#when-should-i-purge-the-rocketcdn-cache" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Content Delivery' &gt; 'Purge RocketCDN Cache'" data-wpr_track_button="Need Help" data-wpr_track_context="Content Delivery" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-cdn-purge rocketcdn rocketcdn-shared-section wpr-cdn-disabled">
+	<div class="wpr-cdn-purge__content">
+		<div>
+						<p class="wpr-cdn-purge__title">
+				Purge <span class="rocketcdn-driver-js">RocketCDN</span> Cache			</p>
+									<p class="wpr-cdn-purge__description">
+				Purges <span class="rocketcdn-driver-js">RocketCDN</span> cached resources for your website.			</p>
+					</div>
+				<a href="https://docs.wp-rocket.me/article/1307-rocketcdn/?utm_source=wp_plugin&amp;utm_medium=wp_rocket#when-should-i-purge-the-rocketcdn-cache" class="wpr-cdn-purge__learn-more" target="_blank" rel="noopener noreferrer">
+			<span class="wpr-cdn-purge__info-icon"></span>
+			Learn more about Purge		</a>
+			</div>
+
+		<a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_purge_rocketcdn&amp;wp_http_referer=%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket&amp;_wpnonce=0000000000" class="wpr-cdn-purge__button">
+		<span class="wpr-cdn-purge__button-icon"></span>
+		<span>
+			CLEAR ALL <span class="rocketcdn-driver-js">RocketCDN</span> CACHE FILES		</span>
+	</a>
+	</div></div><div id="file_optimization" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-zap">JavaScript &amp; CSS</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">JavaScript Files</h3>
+	<a href="https://docs.wp-rocket.me/article/1407-eliminate-render-blocking-resources/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'JavaScript &amp; CSS' &gt; 'JavaScript Files'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="minify_js" class="" name="wp_rocket_settings[minify_js]" value="1" checked="checked">
+			<label for="minify_js" class="">Minify JavaScript files</label>
+					</div>
+
+				<div class="wpr-field-description">
+			Minify JavaScript removes whitespace and comments to reduce the file size.		</div>
+			</div><div class="wpr-warningContainer">
+
+	<div class="wpr-field wpr-field--checkbox  wpr-field--parent wpr-NoPaddingBottom">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="minify_concatenate_js" class="" name="wp_rocket_settings[minify_concatenate_js]" value="1">
+			<label for="minify_concatenate_js" class="">Combine JavaScript files <em>(Enable Minify JavaScript files to select)</em></label>
+					</div>
+
+				<div class="wpr-field-description">
+			Combine JavaScript files combines your site’s internal, 3rd party and inline JS reducing HTTP requests. Not recommended if your site uses HTTP/2. <a href="https://docs.wp-rocket.me/article/1009-configuration-for-http-2/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="596eaf7d2c7d3a73488b3661" target="_blank">More info</a>		</div>
+			</div>
+
+	<div class="wpr-fieldWarning">
+		<div class="wpr-fieldWarning-title wpr-icon-important">
+			This could break things!		</div>
+					<div class="wpr-fieldWarning-description">
+				If you notice any errors on your website after having activated this setting, just deactivate it again, and your site will be back to normal.			</div>
+				<button class="wpr-button wpr-button--small wpr-button--icon wpr-icon-check">Activate combine JavaScript</button>
+	</div>
+
+
+</div><div class="wpr-field wpr-field--textarea wpr-field--children" data-parent="minify_concatenate_js">
+			<label for="exclude_inline_js" class="wpr-field-description-label">Excluded Inline JavaScript</label>
+				<div class="wpr-field-description">
+			Specify patterns of inline JavaScript to be excluded from concatenation (one per line). <a href="https://docs.wp-rocket.me/article/1104-excluding-inline-js-from-combine/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5b4879100428630abc0c0713" rel="noopener noreferrer" target="_blank">More info</a>		</div>
+		<div class="wpr-textarea">
+		<textarea id="exclude_inline_js" name="wp_rocket_settings[exclude_inline_js]" placeholder="recaptcha"></textarea>
+	</div>
+		</div><div class="wpr-field wpr-field--textarea wpr-field--children wpr-isOpen" data-parent="minify_js">
+			<label for="exclude_js" class="wpr-field-description-label">Excluded JavaScript Files</label>
+				<div class="wpr-field-description">
+			Specify URLs of JavaScript files to be excluded from minification and concatenation (one per line).		</div>
+		<div class="wpr-textarea">
+		<textarea id="exclude_js" name="wp_rocket_settings[exclude_js]" placeholder="/wp-content/themes/some-theme/(.*).js"></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			<strong>Internal:</strong> The domain part of the URL will be stripped automatically. Use (.*).js wildcards to exclude all JS files located at a specific path.<br><strong>3rd Party:</strong> Use either the full URL path or only the domain name, to exclude external JS. <a href="https://docs.wp-rocket.me/article/39-excluding-external-js-from-concatenation/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="54b9509de4b07997ea3f27c7" rel="noopener noreferrer" target="_blank">More info</a>		</div>
+		</div><div class="wpr-field wpr-field--checkbox wpr-isParent">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="defer_all_js" class="" name="wp_rocket_settings[defer_all_js]" value="1">
+			<label for="defer_all_js" class="">Load JavaScript deferred</label>
+					</div>
+
+				<div class="wpr-field-description">
+			Load JavaScript deferred eliminates render-blocking JS on your site and can improve load time. <a href="https://docs.wp-rocket.me/article/1265-load-javascript-deferred/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5d52138d2c7d3a68825e8faa" target="_blank">More info</a>		</div>
+			</div><div class="wpr-field wpr-field--textarea wpr-field--children" data-parent="defer_all_js">
+			<label for="exclude_defer_js" class="wpr-field-description-label">Excluded JavaScript Files</label>
+				<div class="wpr-field-description">
+			Specify URLs or keywords of JavaScript files to be excluded from defer (one per line). <a href="https://docs.wp-rocket.me/article/976-exclude-files-from-defer-js/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="59236dfb0428634b4a3358f9" target="_blank">More info</a>		</div>
+		<div class="wpr-textarea">
+		<textarea id="exclude_defer_js" name="wp_rocket_settings[exclude_defer_js]" placeholder="/wp-content/themes/some-theme/(.*).js"></textarea>
+	</div>
+		</div><div class="wpr-field wpr-field--checkbox wpr-isParent wpr-Delayjs">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="delay_js" class="" name="wp_rocket_settings[delay_js]" value="1">
+			<label for="delay_js" class="">Delay JavaScript execution</label>
+					</div>
+
+				<div class="wpr-field-description">
+			Improves performance by delaying the loading of JavaScript files until user interaction (e.g. scroll, click). <a href="https://docs.wp-rocket.me/article/1349-delay-javascript-execution/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5f359695042863444aa04e26" target="_blank">More info</a>		</div>
+			</div><div id="delay_js_exclusions_selected" class="wpr-field wpr-multiple-select wpr-field--categorizedmultiselect wpr-field--children" data-default="" data-parent="delay_js">
+	<div class="wpr-field-description-label">One-click exclusions</div>
+	<div class="wpr-field-description">
+		<p>
+			When using the Delay JavaScript feature, you might notice that some elements in the viewport take time to appear.		</p>
+					<p>
+				If you need these elements to load immediately, select the related plugins, themes, or services below to ensure they appear without delay.			</p>
+			</div>
+
+	<div class="wpr-subsection">
+				<div class="wpr-field-description-label wpr-mt-2">3rd parties</div>
+						<div class="wpr-list" id="wpr_djs_oneclick_exclusions_analytics">
+				<div class="wpr-list-header">
+					<div class="wpr-list-header-data">
+						<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/analytics.svg">
+						<span class="wpr-multiple-select-title">
+							Analytics &amp; Trackers						</span>
+						<span class="wpr-badge-counter" style="display: none;"><span>0</span></span>
+					</div>
+					<div class="wpr-list-header-arrow">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" height="100%" width="100%"><path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"></path></svg>
+					</div>
+				</div>
+				<div class="wpr-list-body">
+					<ul>
+						<li>
+							<div class="wpr-checkbox wpr-select-all">
+								<input class="wpr-main-checkbox" type="checkbox">
+								<label>
+									<span>
+										Select all									</span>
+								</label>
+							</div>
+						</li>
+													<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="6039b795-f888-4d26-b712-387b7a5bc383">
+									<label>
+																				Food Influencers United - Recipe Widget									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="2499bb90-0753-4b2b-9bd4-1525f94c7437">
+									<label>
+																				Google Analytics									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="ac2d5720-9418-468c-80a0-3874ee743c0f">
+									<label>
+																				Google Optimize									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="219277ae-b2ac-4d42-913d-eaea40985295">
+									<label>
+																				Google Tag Manager									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="f632e3f4-20e6-471e-a78d-86afbea63586">
+									<label>
+																				HubSpot									</label>
+								</div>
+							</li>
+												</ul>
+				</div>
+			</div>
+						<div class="wpr-list" id="wpr_djs_oneclick_exclusions_ad_networks">
+				<div class="wpr-list-header">
+					<div class="wpr-list-header-data">
+						<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/ad_network.svg">
+						<span class="wpr-multiple-select-title">
+							Ad Networks						</span>
+						<span class="wpr-badge-counter" style="display: none;"><span>0</span></span>
+					</div>
+					<div class="wpr-list-header-arrow">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" height="100%" width="100%"><path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"></path></svg>
+					</div>
+				</div>
+				<div class="wpr-list-body">
+					<ul>
+						<li>
+							<div class="wpr-checkbox wpr-select-all">
+								<input class="wpr-main-checkbox" type="checkbox">
+								<label>
+									<span>
+										Select all									</span>
+								</label>
+							</div>
+						</li>
+													<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="dd0c5a5b-ec56-49f9-9aa4-89e1e3a6a28a">
+									<label>
+																				Amazon Ads									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="980edf32-c64b-4370-bf23-c62b079e71c3">
+									<label>
+																				Google AdSense									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="49c38c0a-43b9-4237-88cb-57ddd519f0ad">
+									<label>
+																				Venatus Media									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="0627fe24-7e9d-400f-b064-d98bec2ba85e">
+									<label>
+																				Yandex Ads									</label>
+								</div>
+							</li>
+												</ul>
+				</div>
+			</div>
+						<div class="wpr-list" id="wpr_djs_oneclick_exclusions_payment_processors">
+				<div class="wpr-list-header">
+					<div class="wpr-list-header-data">
+						<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/payment.svg">
+						<span class="wpr-multiple-select-title">
+							Payment Processors						</span>
+						<span class="wpr-badge-counter" style="display: none;"><span>0</span></span>
+					</div>
+					<div class="wpr-list-header-arrow">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" height="100%" width="100%"><path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"></path></svg>
+					</div>
+				</div>
+				<div class="wpr-list-body">
+					<ul>
+						<li>
+							<div class="wpr-checkbox wpr-select-all">
+								<input class="wpr-main-checkbox" type="checkbox">
+								<label>
+									<span>
+										Select all									</span>
+								</label>
+							</div>
+						</li>
+													<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="05d3eb78-f574-49be-95e1-3f11714005d1">
+									<label>
+																				Stripe									</label>
+								</div>
+							</li>
+												</ul>
+				</div>
+			</div>
+						<div class="wpr-list" id="wpr_djs_oneclick_exclusions_other_services">
+				<div class="wpr-list-header">
+					<div class="wpr-list-header-data">
+						<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/others.svg">
+						<span class="wpr-multiple-select-title">
+							Other Services						</span>
+						<span class="wpr-badge-counter" style="display: none;"><span>0</span></span>
+					</div>
+					<div class="wpr-list-header-arrow">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" height="100%" width="100%"><path d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"></path></svg>
+					</div>
+				</div>
+				<div class="wpr-list-body">
+					<ul>
+						<li>
+							<div class="wpr-checkbox wpr-select-all">
+								<input class="wpr-main-checkbox" type="checkbox">
+								<label>
+									<span>
+										Select all									</span>
+								</label>
+							</div>
+						</li>
+													<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="6f2f3fce-7671-416a-a322-08875c4badb5">
+									<label>
+																				Cloudflare Turnstile									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="6f460036-3106-4b8c-9951-d32de9b1258f">
+									<label>
+																				Google Maps									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="122e6ebb-51fd-477f-97fb-559593f1a48b">
+									<label>
+																				Google Recaptcha									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="668df886-2f43-46fa-8426-7be3d7f7d150">
+									<label>
+																				LeadConnector Chatbox									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="5d606add-ffb8-4a06-b295-5f722710fbfd">
+									<label>
+																				Refari									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="742ec14a-27a1-4789-b9c8-a9c3a3cf7042">
+									<label>
+																				Reviews.io									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="0a37e528-8718-49f7-a26d-059aa29f867d">
+									<label>
+																				Trustindex									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="dda024ec-4539-4a00-aee8-d9522aa9ba27">
+									<label>
+																				Trustindex - Load Rich Snippets									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="ce9a3865-9efa-4e98-ae10-4f842a4ecc22">
+									<label>
+																				Typeform									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="b56bf06c-2f8c-4757-b536-a689fb0e75f9">
+									<label>
+																				Typekit									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="03819e72-abf5-4057-9047-16d45db4641e">
+									<label>
+																				Vidalytics - Autoplay									</label>
+								</div>
+							</li>
+														<li>
+								<div class="wpr-checkbox">
+									<input type="checkbox" name="wp_rocket_settings[delay_js_exclusions_selected][]" value="2c1d0998-8ab5-478c-8eb9-9e375b46363e">
+									<label>
+																				Wistia									</label>
+								</div>
+							</li>
+												</ul>
+				</div>
+			</div>
+				</div>
+</div><div class="wpr-field wpr-field--textarea wpr-field--children" data-parent="delay_js">
+			<label for="delay_js_exclusions" class="wpr-field-description-label">Excluded JavaScript Files</label>
+				<div class="wpr-field-description">
+			Specify URLs or keywords that can identify inline or JavaScript files to be excluded from delaying execution (one per line).		</div>
+		<div class="wpr-textarea">
+		<textarea id="delay_js_exclusions" name="wp_rocket_settings[delay_js_exclusions]" placeholder=""></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			Also, please check our <a href="https://docs.wp-rocket.me/article/1560-delay-javascript-execution-compatibility-exclusions/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener">documentation</a> for a list of compatibility exclusions.		</div>
+		</div><div class="wpr-warningContainer">
+
+	<div class="wpr-field wpr-field--checkbox wpr-field--parent wpr-NoPaddingBottom wpr-field--children" data-parent="delay_js">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="delay_js_execution_safe_mode" class="" name="wp_rocket_settings[delay_js_execution_safe_mode]" value="1">
+			<label for="delay_js_execution_safe_mode" class="">Safe Mode for Delay JavaScript Execution</label>
+					</div>
+
+				<div class="wpr-field-description">
+			The Safe Mode mode prevents all internal scripts from being delayed.		</div>
+			</div>
+
+	<div class="wpr-fieldWarning">
+		<div class="wpr-fieldWarning-title wpr-icon-important">
+			Performance impact		</div>
+					<div class="wpr-fieldWarning-description">
+				By enabling Safe Mode, you significantly reduce your website performance improvements. We recommend using it only as a temporary solution. If you’re experiencing issues with the Delay JavaScript feature, our support team can help you troubleshoot.			</div>
+				<button class="wpr-button wpr-button--small wpr-button--icon wpr-icon-check">ACTIVATE SAFE MODE</button>
+	</div>
+
+
+</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">CSS Files</h3>
+	<a href="https://docs.wp-rocket.me/article/1407-eliminate-render-blocking-resources/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'JavaScript &amp; CSS' &gt; 'CSS Files'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="minify_css" class="" name="wp_rocket_settings[minify_css]" value="1" checked="checked">
+			<label for="minify_css" class="">Minify CSS files</label>
+					</div>
+
+				<div class="wpr-field-description">
+			Minify CSS removes whitespace and comments to reduce the file size.		</div>
+			</div><div class="wpr-field wpr-field--textarea wpr-field--children wpr-isOpen" data-parent="minify_css">
+			<label for="exclude_css" class="wpr-field-description-label">Excluded CSS Files</label>
+				<div class="wpr-field-description">
+			Specify URLs of CSS files to be excluded from minification (one per line).		</div>
+		<div class="wpr-textarea">
+		<textarea id="exclude_css" name="wp_rocket_settings[exclude_css]" placeholder="/wp-content/plugins/some-plugin/(.*).css"></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			<strong>Internal:</strong> The domain part of the URL will be stripped automatically. Use (.*).css wildcards to exclude all CSS files located at a specific path.<br><strong>3rd Party:</strong> Use either the full URL path or only the domain name, to exclude external CSS. <a href="https://docs.wp-rocket.me/article/1131-resolving-issues-with-css-minify-combine?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5bf339b12c7d3a31944e2111" rel="noopener noreferrer" target="_blank">More info</a>		</div>
+		</div><div class="wpr-field wpr-field--checkbox  wpr-isParent wpr-isDisabled">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="optimize_css_delivery" class="" name="wp_rocket_settings[optimize_css_delivery]" value="1" disabled="">
+			<label for="optimize_css_delivery" class="">Optimize CSS delivery <span class="wpr-icon-important wpr-checkbox-warning">You need an active license to enable this option. <a href="" target="_blank">Renew now</a>.</span></label>
+					</div>
+
+				<div class="wpr-field-description">
+			Optimize CSS delivery eliminates render-blocking CSS on your website. Only one method can be selected. Remove Unused CSS is recommended for optimal performance.		</div>
+			</div><div id="optimize_css_delivery_method" class="wpr-field wpr-radio-buttons wpr-field--children wpr-field--optimize-css-delivery" data-default="wpr-radio-remove_unused_css" data-parent="optimize_css_delivery">
+	<div class="wpr-radio-buttons-container">
+					<button id="wpr-radio-remove_unused_css" class="wpr-button wpr-button--gray  has-warning" data-value="remove_unused_css">
+				Remove Unused CSS			</button>
+					<button id="wpr-radio-async_css" class="wpr-button wpr-button--gray  " data-value="async_css">
+				Load CSS asynchronously			</button>
+			</div>
+						<div class="wpr-fieldWarning wpr-radio-warning" data-parent="wpr-radio-remove_unused_css">
+				<div class="wpr-fieldWarning-title wpr-icon-important">
+					This could break things!				</div>
+									<div class="wpr-fieldWarning-description">
+						If you notice any errors on your website after having activated this setting, just deactivate it again, and your site will be back to normal.					</div>
+								<button class="wpr-button wpr-button--small wpr-button--icon wpr-icon-check">Activate Remove Unused CSS</button>
+			</div>
+		
+	<div class="wpr-extra-fields-container wpr-field--children no-space " data-parent="wpr-radio-remove_unused_css">
+
+		<div class="wpr-field-description">
+							<div class="wpr-field-description ">
+					Removes unused CSS per page and helps to reduce page size and HTTP requests. Recommended for best performance. Test thoroughly! <a href="https://docs.wp-rocket.me/article/1529-remove-unused-css?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="6076083ff8c0ef2d98df1f97" target="_blank">More info</a>				</div>
+					</div>
+
+		<div class="wpr-field wpr-field--textarea ">
+			<label for="remove_unused_css_safelist" class="wpr-field-description-label">CSS safelist</label>
+				<div class="wpr-field-description">
+			Specify CSS filenames, IDs or classes that should not be removed (one per line).		</div>
+		<div class="wpr-textarea">
+		<textarea id="remove_unused_css_safelist" name="wp_rocket_settings[remove_unused_css_safelist]" placeholder="/wp-content/plugins/some-plugin/(.*).css
+.css-class
+#css_id
+tag"></textarea>
+	</div>
+		</div>
+	</div>
+			
+	<div class="wpr-extra-fields-container wpr-field--children no-space " data-parent="wpr-radio-async_css">
+
+		<div class="wpr-field-description">
+							<div class="wpr-field-description ">
+					Generates critical path CSS and loads CSS asynchronously. <a href="https://docs.wp-rocket.me/article/1266-optimize-css-delivery/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5d52144c0428631e94f94ae2" target="_blank">More info</a>				</div>
+					</div>
+
+		<div class="wpr-field wpr-field--textarea ">
+			<label for="critical_css" class="wpr-field-description-label">Fallback critical CSS</label>
+			<div class="wpr-textarea">
+		<textarea id="critical_css" name="wp_rocket_settings[critical_css]" placeholder=""></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			Provides a fallback if auto-generated critical path CSS is incomplete. <a href="https://docs.wp-rocket.me/article/1321-critical-css-issues-fouc#use-fallback-critical-css#fallback" data-beacon-article="5ec5c4072c7d3a5ea54b7de7" target="_blank">More info</a>		</div>
+		</div>
+	</div>
+	</div>	</fieldset>
+
+	</div></div><div id="media" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-zap">Image &amp; Media</h2>
+	</div>
+	<div class="wpr-optionHeader">
+	<h3 class="wpr-title2">Imagify</h3>
+</div>
+
+<div class="wpr-imagifyBanner" role="region" aria-labelledby="wpr-imagifyBanner-title">
+	<div class="wpr-imagifyBanner-header">
+		<div class="wpr-imagifyBanner-headerText">
+			<p class="wpr-imagifyBanner-title" id="wpr-imagifyBanner-title">Give your website an extra speed boost!</p>
+			<p class="wpr-imagifyBanner-description">Images can account for 50% of your loading time.</p>
+		</div>
+		<img class="wpr-imagifyBanner-logo" src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-logo.svg" alt="" width="109" height="20">
+	</div>
+
+	<div class="wpr-imagifyBanner-content">
+		<div class="wpr-imagifyBanner-list">
+			<ul class="wpr-imagifyBanner-benefits">
+			<li class="wpr-imagifyBanner-benefit">
+			<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-benefit-1.png" alt="" width="42" height="32">
+			<span><strong>Compress all your images</strong> in one click</span>
+		</li>
+			<li class="wpr-imagifyBanner-benefit">
+			<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-benefit-2.png" alt="" width="42" height="32">
+			<span><strong>Convert images</strong> to WebP and Avif</span>
+		</li>
+			<li class="wpr-imagifyBanner-benefit">
+			<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-benefit-3.png" alt="" width="42" height="32">
+			<span><strong>Resize your images</strong> on the fly</span>
+		</li>
+			<li class="wpr-imagifyBanner-benefit">
+			<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-benefit-4.png" alt="" width="42" height="32">
+			<span>Free plan <strong>includes 20MB/month</strong> (around 200 images)</span>
+		</li>
+	</ul>			<a class="wpr-imagifyBanner-learnMore" data-mixpanel-button="imagify banner learn more" href="https://imagify.io/" target="_blank" rel="noopener noreferrer">
+				<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-info.svg" alt="" width="20" height="20">
+				Learn more				<span class="screen-reader-text">(opens in a new tab)</span>
+			</a>
+		</div>
+
+		<div class="wpr-imagifyBanner-cta">
+			<img class="wpr-imagifyBanner-image" src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/wpr-imagify-before-after.png" alt="Comparison between an unoptimized 1.4MB image and the same image optimized with Imagify at 0.4MB" width="262" height="137">
+							<a class="wpr-button wpr-imagifyBanner-button" href="https://wordpress.test/wp-admin/admin-post.php?action=install_imagify_from_partner_wp-rocket&amp;_wpnonce=0000000000&amp;_wp_http_referer=http%3A%2F%2Fwordpress.test%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket">Install</a>
+					</div>
+	</div>
+</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">LazyLoad</h3>
+	<a href="https://docs.wp-rocket.me/article/1141-using-lazyload-in-wp-rocket/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Image &amp; Media' &gt; 'LazyLoad'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		It can improve actual and perceived loading time as images, iframes, and videos will be loaded only as they enter (or about to enter) the viewport and reduces the number of HTTP requests. <a href="https://docs.wp-rocket.me/article/1141-using-lazyload-in-wp-rocket/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5c884cf80428633d2cf38314" target="_blank" rel="noopener noreferrer">More Info</a>	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="lazyload" class="" name="wp_rocket_settings[lazyload]" value="1">
+			<label for="lazyload" class="">Enable for images</label>
+					</div>
+
+			</div><div class="wpr-field wpr-field--checkbox  wpr-isParent">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="lazyload_css_bg_img" class="" name="wp_rocket_settings[lazyload_css_bg_img]" value="1">
+			<label for="lazyload_css_bg_img" class="">Enable for CSS background images</label>
+					</div>
+
+			</div><div class="wpr-field wpr-field--checkbox  wpr-isParent">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="lazyload_iframes" class="" name="wp_rocket_settings[lazyload_iframes]" value="1">
+			<label for="lazyload_iframes" class="">Enable for iframes and videos</label>
+					</div>
+
+			</div><div class="wpr-field wpr-field--checkbox  wpr-field--children" data-parent="lazyload_iframes">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="lazyload_youtube" class="" name="wp_rocket_settings[lazyload_youtube]" value="1">
+			<label for="lazyload_youtube" class="">Replace YouTube iframe with preview image</label>
+					</div>
+
+				<div class="wpr-field-description">
+			This can significantly improve your loading time if you have a lot of YouTube videos on a page.		</div>
+			</div><div class="wpr-field wpr-field--textarea wpr-Delayjs">
+			<label for="exclude_lazyload" class="wpr-field-description-label">Excluded images or iframes</label>
+				<div class="wpr-field-description">
+			Specify keywords (e.g. image filename, CSS filename, CSS class, domain) from the image or iframe code to be excluded (one per line). <a href="https://docs.wp-rocket.me/article/15-disabling-lazy-load-on-specific-images/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5418c792e4b0e7b8127bed99" target="_blank" rel="noopener noreferrer">More info</a>		</div>
+		<div class="wpr-textarea">
+		<textarea id="exclude_lazyload" name="wp_rocket_settings[exclude_lazyload]" placeholder="example-image.jpg
+slider-image
+background-image-style.css"></textarea>
+	</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Image Dimensions</h3>
+	<a href="https://docs.wp-rocket.me/article/1366-add-missing-image-dimensions/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Image &amp; Media' &gt; 'Image Dimensions'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Add missing width and height attributes to images. Helps prevent layout shifts and improve the reading experience for your visitors. <a href="https://docs.wp-rocket.me/article/1366-add-missing-image-dimensions/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5fc70216de1bfa158fb54737" target="_blank" rel="noopener noreferrer">More info</a>	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="image_dimensions" class="" name="wp_rocket_settings[image_dimensions]" value="1">
+			<label for="image_dimensions" class="">Add missing image dimensions</label>
+					</div>
+
+			</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Fonts</h3>
+	<a href="https://docs.wp-rocket.me/article/1847-self-host-google-fonts?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Image &amp; Media' &gt; 'Fonts'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="auto_preload_fonts" class="" name="wp_rocket_settings[auto_preload_fonts]" value="1">
+			<label for="auto_preload_fonts" class="">Preload fonts</label>
+					</div>
+
+				<div class="wpr-field-description">
+			Preload above-the-fold fonts to enhance layout stability and optimize text-based LCP elements. <a href="https://docs.wp-rocket.me/article/1317-preload-fonts/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5eab7729042863474d19f647" target="_blank" rel="noopener noreferrer">More info</a>		</div>
+			</div><div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="host_fonts_locally" class="" name="wp_rocket_settings[host_fonts_locally]" value="1">
+			<label for="host_fonts_locally" class="">Self-host Google Fonts</label>
+					</div>
+
+				<div class="wpr-field-description">
+			Download and serve fonts directly from your server. Reduces connections to external servers and minimizes font shifts. <a href="https://docs.wp-rocket.me/article/1847-self-host-google-fonts?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="673358b02ddbd952f6241b38" target="_blank" rel="noopener noreferrer">More info</a>		</div>
+			</div>	</fieldset>
+
+	</div></div><div id="preload" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-refresh">Preload</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Preload Cache</h3>
+	<a href="https://docs.wp-rocket.me/article/8-how-the-cache-is-preloaded/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Preload' &gt; 'Preload Cache'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		When you enable preloading WP Rocket will automatically detect your sitemaps and save all URLs to the database. The plugin will make sure that your cache is always preloaded.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox wpr-isParent">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="manual_preload" class="" name="wp_rocket_settings[manual_preload]" value="1" checked="checked">
+			<label for="manual_preload" class="">Activate Preloading</label>
+					</div>
+
+			</div><div class="wpr-field wpr-field--textarea wpr-field--children wpr-isOpen" data-parent="manual_preload">
+			<label for="preload_excluded_uri" class="wpr-field-description-label">Exclude URLs</label>
+				<div class="wpr-field-description">
+			Specify URLs to be excluded from the preload feature (one per line). <a href="https://docs.wp-rocket.me/article/1721-exclude-urls-from-being-preloaded?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="6349682bde258f5018eb456d" target="_blank">More info</a>		</div>
+		<div class="wpr-textarea">
+		<textarea id="preload_excluded_uri" name="wp_rocket_settings[preload_excluded_uri]" placeholder="/author/(.*)"></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			Use (.*) wildcards to address multiple URLs under a given path.		</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Preload Links</h3>
+	<a href="https://docs.wp-rocket.me/article/1348-preload-links/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Preload' &gt; 'Preload Links'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Link preloading improves the perceived load time by downloading a page when a user hovers over the link. <a href="https://docs.wp-rocket.me/article/1348-preload-links/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5f35939b042863444aa04df9" target="_blank">More info</a>	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="preload_links" class="" name="wp_rocket_settings[preload_links]" value="1" checked="checked">
+			<label for="preload_links" class="">Enable link preloading</label>
+					</div>
+
+			</div>	</fieldset>
+
+	</div></div><div id="advanced_cache" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-refresh">Cache Rules</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Cache Lifespan</h3>
+	<a href="https://docs.wp-rocket.me/article/78-how-often-is-the-cache-updated/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cache Rules' &gt; 'Cache Lifespan'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Cache files older than the specified lifespan will be deleted.<br>Enable <a href="#preload">preloading</a> for the cache to be rebuilt automatically after lifespan expiration.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field--cache">
+	<div class="wpr-field-description-label">
+		Specify time after which the global cache is cleared<br>(0 = unlimited )	</div>
+		<div class="wpr-field-description">
+		Reduce lifespan to 10 hours or less if you notice issues that seem to appear periodically. <a href="https://docs.wp-rocket.me/article/975-nonces-and-cache-lifespan/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5922fd0e0428634b4a33552c" target="_blank">Why?</a>	</div>
+		<div class="wpr-field wpr-field--text wpr-field--number">
+		<div class="wpr-text wpr-text--number">
+			<label for="purge_cron_interval" class="screen-reader-text">Clear cache after</label>
+			<input type="number" min="0" id="purge_cron_interval" name="wp_rocket_settings[purge_cron_interval]" value="10">
+		</div>
+	</div>
+	<div class="wpr-field wpr-field--select">
+		<div class="wpr-select">
+			<select id="purge_cron_unit" name="wp_rocket_settings[purge_cron_unit]">
+							<option value="HOUR_IN_SECONDS" selected="selected">Hours</option>
+							<option value="DAY_IN_SECONDS">Days</option>
+						</select>
+		</div>
+	</div>
+</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Never Cache URL(s)</h3>
+	<a href="https://docs.wp-rocket.me/article/54-exclude-pages-from-the-cache/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cache Rules' &gt; 'Never Cache URL(s)'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Sensitive pages like custom login/logout URLs should be excluded from cache.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--textarea ">
+				<div class="wpr-field-description">
+			Specify URLs of pages or posts that should never be cached (one per line)		</div>
+		<div class="wpr-textarea">
+		<textarea id="cache_reject_uri" name="wp_rocket_settings[cache_reject_uri]" placeholder="/example/(.*)"></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			The domain part of the URL will be stripped automatically.<br>Use (.*) wildcards to address multiple URLs under a given path.		</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Never Cache Cookies</h3>
+	<a href="https://docs.wp-rocket.me/article/1382-never-cache-cookies/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cache Rules' &gt; 'Never Cache Cookies'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--textarea ">
+				<div class="wpr-field-description">
+			Specify full or partial IDs of cookies that, when set in the visitor's browser, should prevent a page from getting cached (one per line)		</div>
+		<div class="wpr-textarea">
+		<textarea id="cache_reject_cookies" name="wp_rocket_settings[cache_reject_cookies]" placeholder=""></textarea>
+	</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Never Cache User Agent(s)</h3>
+	<a href="https://docs.wp-rocket.me/article/1389-never-cache-user-agents/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cache Rules' &gt; 'Never Cache User Agent(s)'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--textarea ">
+				<div class="wpr-field-description">
+			Specify user agent strings that should never see cached pages (one per line)		</div>
+		<div class="wpr-textarea">
+		<textarea id="cache_reject_ua" name="wp_rocket_settings[cache_reject_ua]" placeholder="(.*)Mobile(.*)Safari(.*)"></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			Use (.*) wildcards to detect parts of UA strings.		</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Always Purge URL(s)</h3>
+	<a href="https://docs.wp-rocket.me/article/1391-always-purge-url-s/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cache Rules' &gt; 'Always Purge URL(s)'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--textarea ">
+				<div class="wpr-field-description">
+			Specify URLs you always want purged from cache whenever you update any post or page (one per line)		</div>
+		<div class="wpr-textarea">
+		<textarea id="cache_purge_pages" name="wp_rocket_settings[cache_purge_pages]" placeholder=""></textarea>
+	</div>
+			<div class="wpr-field-description wpr-field-description-helper">
+			The domain part of the URL will be stripped automatically.<br>Use (.*) wildcards to address multiple URLs under a given path.		</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Cache Query String(s)</h3>
+	<a href="https://docs.wp-rocket.me/article/971-caching-query-strings/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cache Rules' &gt; 'Cache Query String(s)'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		<a href="https://docs.wp-rocket.me/article/971-caching-query-strings/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="590a83610428634b4a32d52c" target="_blank">Cache for query strings</a> enables you to force caching for specific GET parameters.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--textarea ">
+				<div class="wpr-field-description">
+			Specify query strings for caching (one per line)		</div>
+		<div class="wpr-textarea">
+		<textarea id="cache_query_strings" name="wp_rocket_settings[cache_query_strings]" placeholder=""></textarea>
+	</div>
+		</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader">
+	<h3 class="wpr-title2">User Cache</h3>
+	</div>
+
+<div class="wpr-fieldsContainer">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+	<fieldset class="wpr-fieldsContainer-fieldset">
+
+	<div class="add-on-container add-on-container--user-cache">
+		<div class="wpr-field">
+			<div class="wpr-flex">
+				<h4 class="wpr-title3">User Cache</h4>
+									<div class="wpr-radio wpr-radio--reverse">
+						<input type="checkbox" id="cache_logged_user" class="" name="wp_rocket_settings[cache_logged_user]" value="1">
+						<label for="cache_logged_user" class="">
+							<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+															<span class="screen-reader-text">Add-on status</span>
+													</label>
+					</div>
+							</div>
+		</div>
+
+		<div class="wpr-field wpr-addon">
+			<div class="wpr-flex">
+				<div class="wpr-addon-logo">
+					<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/icon-user-cache.svg" width="96" height="87" alt="">
+				</div>
+				<div class="wpr-addon-text">
+											<div class="wpr-addon-title">
+							If you need to create a dedicated set of cache files for each logged-in WordPress user, you must activate this add-on.						</div>
+																<div class="wpr-field-description">
+							User cache is great when you have user-specific or restricted content on your website.<br><a href="https://docs.wp-rocket.me/article/313-user-cache/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="56b55ba49033600da1c0b687" target="_blank">Learn more</a>						</div>
+									</div>
+			</div>
+		</div>
+	</div>
+</fieldset></div></div><div id="database" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-database">Database</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Post Cleanup</h3>
+	<a href="https://docs.wp-rocket.me/article/1443-database-optimizations-are-not-working/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Database' &gt; 'Post Cleanup'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Post revisions and drafts will be permanently deleted. Do not use this option if you need to retain revisions or drafts.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_revisions" class="" name="wp_rocket_settings[database_revisions]" value="1">
+			<label for="database_revisions" class="">Revisions</label>
+					</div>
+
+				<div class="wpr-field-description">
+			0 revisions in your database.		</div>
+			</div><div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_auto_drafts" class="" name="wp_rocket_settings[database_auto_drafts]" value="1">
+			<label for="database_auto_drafts" class="">Auto Drafts</label>
+					</div>
+
+				<div class="wpr-field-description">
+			1 draft in your database.		</div>
+			</div><div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_trashed_posts" class="" name="wp_rocket_settings[database_trashed_posts]" value="1">
+			<label for="database_trashed_posts" class="">Trashed Posts</label>
+					</div>
+
+				<div class="wpr-field-description">
+			0 trashed posts in your database.		</div>
+			</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Comments Cleanup</h3>
+	</div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Spam and trashed comments will be permanently deleted.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_spam_comments" class="" name="wp_rocket_settings[database_spam_comments]" value="1">
+			<label for="database_spam_comments" class="">Spam Comments</label>
+					</div>
+
+				<div class="wpr-field-description">
+			0 spam comments in your database.		</div>
+			</div><div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_trashed_comments" class="" name="wp_rocket_settings[database_trashed_comments]" value="1">
+			<label for="database_trashed_comments" class="">Trashed Comments</label>
+					</div>
+
+				<div class="wpr-field-description">
+			0 trashed comments in your database.		</div>
+			</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Transients Cleanup</h3>
+	</div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Transients are temporary options; they are safe to remove. They will be automatically regenerated as your plugins require them.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_all_transients" class="" name="wp_rocket_settings[database_all_transients]" value="1">
+			<label for="database_all_transients" class="">All transients</label>
+					</div>
+
+				<div class="wpr-field-description">
+			72 transients in your database.		</div>
+			</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Database Cleanup</h3>
+	</div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Reduces overhead of database tables	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="database_optimize_tables" class="" name="wp_rocket_settings[database_optimize_tables]" value="1">
+			<label for="database_optimize_tables" class="">Optimize Tables</label>
+					</div>
+
+				<div class="wpr-field-description">
+			0 tables to optimize in your database.		</div>
+			</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Automatic Cleanup</h3>
+	</div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox wpr-isParent">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="schedule_automatic_cleanup" class="" name="wp_rocket_settings[schedule_automatic_cleanup]" value="1">
+			<label for="schedule_automatic_cleanup" class="">Schedule Automatic Cleanup</label>
+					</div>
+
+			</div><div class="wpr-field wpr-field--select wpr-field--children" data-parent="schedule_automatic_cleanup">
+	<div class="wpr-select">
+		<select id="automatic_cleanup_frequency" name="wp_rocket_settings[automatic_cleanup_frequency]">
+					<option value="daily" selected="selected">Daily</option>
+					<option value="weekly">Weekly</option>
+					<option value="monthly">Monthly</option>
+				</select>
+		<label for="automatic_cleanup_frequency">Frequency</label>
+	</div>
+
+	
+	</div>	</fieldset>
+
+	</div>	<div class="wpr-fieldsContainer-helper wpr-icon-important">
+		Backup your database before you run a cleanup!		<p>Once a database optimization has been performed, there is no way to undo it.</p>
+	</div>
+	<input type="submit" class="wpr-button" name="wp_rocket_settings[submit_optimize]" value="Save Changes and Optimize">
+</div><div id="heartbeat" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-database">Heartbeat</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Heartbeat</h3>
+	<a href="https://docs.wp-rocket.me/article/1119-control-wordpress-heartbeat-api/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Heartbeat' &gt; 'Heartbeat'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Reducing or disabling the Heartbeat API’s activity can help save some of your server’s resources.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--checkbox ">
+		<div class="wpr-checkbox">
+			<input type="checkbox" id="control_heartbeat" class="" name="wp_rocket_settings[control_heartbeat]" value="1" checked="checked">
+			<label for="control_heartbeat" class="">Control Heartbeat</label>
+					</div>
+
+			</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Reduce or disable Heartbeat activity</h3>
+	</div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+		Reducing activity will change Heartbeat frequency from one hit each minute to one hit every 2 minutes.<br>Disabling Heartbeat entirely may break plugins and themes using this API.	</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--select ">
+	<div class="wpr-select">
+		<select id="heartbeat_admin_behavior" name="wp_rocket_settings[heartbeat_admin_behavior]">
+					<option value="">Do not limit</option>
+					<option value="reduce_periodicity" selected="selected">Reduce activity</option>
+					<option value="disable">Disable</option>
+				</select>
+		<label for="heartbeat_admin_behavior">Behavior in backend</label>
+	</div>
+
+	
+	</div><div class="wpr-field wpr-field--select ">
+	<div class="wpr-select">
+		<select id="heartbeat_editor_behavior" name="wp_rocket_settings[heartbeat_editor_behavior]">
+					<option value="">Do not limit</option>
+					<option value="reduce_periodicity" selected="selected">Reduce activity</option>
+					<option value="disable">Disable</option>
+				</select>
+		<label for="heartbeat_editor_behavior">Behavior in post editor</label>
+	</div>
+
+	
+	</div><div class="wpr-field wpr-field--select ">
+	<div class="wpr-select">
+		<select id="heartbeat_site_behavior" name="wp_rocket_settings[heartbeat_site_behavior]">
+					<option value="">Do not limit</option>
+					<option value="reduce_periodicity" selected="selected">Reduce activity</option>
+					<option value="disable">Disable</option>
+				</select>
+		<label for="heartbeat_site_behavior">Behavior in frontend</label>
+	</div>
+
+	
+	</div>	</fieldset>
+
+	</div></div><div id="account" class="wpr-Page wpr-account" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1">Account</h2>
+	</div>
+
+		<div class="wpr-account-section">
+		<div class="wpr-account-header">
+			<h3 class="wpr-account-title">
+				WP Rocket			</h3>
+			<button id="wpr-action-refresh_account" class="wpr-infoAction wpr-icon-refresh">
+	
+	Refresh info</button>		</div>
+
+		<div class="wpr-account-card wpr-account-card--license">
+			<div class="wpr-account-row wpr-account-row--license">
+				<div class="wpr-account-license">
+					<div class="wpr-account-line">
+						<span class="wpr-account-label">License</span>
+						<span class="wpr-account-badge wpr-isValid" id="wpr-account-data">Unavailable</span>
+											</div>
+									</div>
+				<div class="wpr-account-actions">
+					<a href="https://wp-rocket.me/account/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" class="wpr-account-button wpr-account-button--neutral">
+	
+	View My Account</a>				</div>
+			</div>
+
+			<div class="wpr-account-row">
+				<span id="wpr-expiration-label" class="wpr-account-label">Expiration date</span>
+				<span class="wpr-account-value wpr-isInvalid" id="wpr-expiration-data">Unavailable</span>
+			</div>
+
+			<div class="wpr-account-row">
+				<span class="wpr-account-label">Plugin Updates</span>
+									<span class="wpr-account-value wpr-isInvalid" id="wpr-plugin-updates-data"></span>
+							</div>
+		</div>
+	</div>
+	
+	<div class="wpr-account-section">
+	<div class="wpr-account-header">
+		<h3 class="wpr-account-title">
+			RocketCDN Account		</h3>
+	</div>
+	<div class="wpr-account-card">
+			<span class="wpr-account-value wpr-isInvalid">RocketCDN is unavailable on local domains and staging sites.</span>
+		</div>
+</div><div class="wpr-account-section">
+	<div class="wpr-account-header">
+		<h3 class="wpr-account-title">
+			Rocket Analytics		</h3>
+	</div>
+	<div class="wpr-account-card">
+		<div class="wpr-field wpr-field--radio">
+			<div class="wpr-radio">
+				<input type="checkbox" id="analytics_enabled" class="" name="rocket_mixpanel_optin" value="1">
+				<label for="analytics_enabled" class="">
+					<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+					Rocket Analytics				</label>
+			</div>
+			<div class="wpr-field-description">
+				I agree to share anonymous data with the development team to help improve WP Rocket. <button class="wpr-js-popin">What info will we collect?</button>			</div>
+		</div>
+	</div>
+</div></div><div id="addons" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-tools">Add-ons</h2>
+	</div>
+	<div class="wpr-optionHeader">
+	<h3 class="wpr-title2">One-click Rocket Add-ons</h3>
+	</div>
+
+<div class="wpr-fieldsContainer">
+	<div class="wpr-fieldsContainer-description">
+		One-Click Add-ons are features extending available options without configuration needed. Switch the option "on" to enable from this screen.	</div>
+	<fieldset class="wpr-fieldsContainer-fieldset">
+
+	<div class="add-on-container ">
+		<div class="wpr-field">
+			<div class="wpr-flex">
+				<h4 class="wpr-title3">Varnish</h4>
+									<div class="wpr-radio wpr-radio--reverse">
+						<input type="checkbox" id="varnish_auto_purge" class="" name="wp_rocket_settings[varnish_auto_purge]" value="1">
+						<label for="varnish_auto_purge" class="">
+							<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+															Add-on status													</label>
+					</div>
+							</div>
+		</div>
+
+		<div class="wpr-field wpr-addon">
+			<div class="wpr-flex">
+				<div class="wpr-addon-logo">
+					<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-varnish.svg" width="152" height="135" alt="">
+				</div>
+				<div class="wpr-addon-text">
+											<div class="wpr-addon-title">
+							If Varnish runs on your server, you must activate this add-on.						</div>
+																<div class="wpr-field-description">
+							Varnish cache will be purged each time WP Rocket clears its cache to ensure content is always up-to-date.<br><a href="https://docs.wp-rocket.me/article/493-using-varnish-with-wp-rocket/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="56f48132c6979115a34095bd" target="_blank">Learn more</a>						</div>
+									</div>
+			</div>
+		</div>
+	</div>
+</fieldset><fieldset class="wpr-fieldsContainer-fieldset">
+
+	<div class="add-on-container wpr-webp-addon">
+		<div class="wpr-field">
+			<div class="wpr-flex">
+				<h4 class="wpr-title3">WebP Compatibility</h4>
+									<div class="wpr-radio wpr-radio--reverse">
+						<input type="checkbox" id="cache_webp" class="" name="wp_rocket_settings[cache_webp]" value="1">
+						<label for="cache_webp" class="">
+							<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+															Add-on status													</label>
+					</div>
+							</div>
+		</div>
+
+		<div class="wpr-field wpr-addon">
+			<div class="wpr-flex">
+				<div class="wpr-addon-logo">
+					<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-webp.svg" width="152" height="135" alt="">
+				</div>
+				<div class="wpr-addon-text">
+											<div class="wpr-addon-title">
+							Improve browser compatibility for WebP images.						</div>
+																<div class="wpr-field-description">
+							<strong>We have not detected any compatible WebP plugin!</strong><br> If you don’t already have WebP images on your site consider using <a href="#media">Imagify</a> or another supported plugin. <a href="https://docs.wp-rocket.me/article/1282-webp?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="5d72919704286364bc8ed49d" target="_blank" rel="noopener noreferrer">More info</a> <br> If you are not using WebP do not enable this option.						</div>
+									</div>
+			</div>
+		</div>
+	</div>
+</fieldset></div><div class="wpr-optionHeader">
+	<h3 class="wpr-title2">Rocket Add-ons</h3>
+	</div>
+
+<div class="wpr-fieldsContainer">
+	<div class="wpr-fieldsContainer-description">
+		Rocket Add-ons are complementary features extending available options.	</div>
+	<fieldset class="wpr-fieldsContainer-fieldset">
+	<div class="wpr-field">
+		<div class="wpr-flex">
+			<h4 class="wpr-title3">Cloudflare</h4>
+							<div class="wpr-radio wpr-radio--reverse">
+					<input type="checkbox" id="do_cloudflare" class="" name="wp_rocket_settings[do_cloudflare]" value="1">
+					<label for="do_cloudflare" class="">
+						<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+						Add-on status					</label>
+				</div>
+					</div>
+	</div>
+
+	<div class="wpr-field wpr-addon">
+		<div class="wpr-flex">
+			<div class="wpr-addon-logo">
+				<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-cloudflare2.svg" width="153" height="51" alt="">
+			</div>
+			<div class="wpr-addon-text">
+									<div class="wpr-addon-title">
+						Integrate your Cloudflare account with this add-on.					</div>
+													<div class="wpr-field-description">
+						Provide your account email, global API key, and domain to use options such as clearing the Cloudflare cache and enabling optimal settings with WP Rocket.					</div>
+													<div class="wpr-field-helper">
+						<span class="wpr-helper-title">Planning on using Automatic Platform Optimization (APO)?</span> Just activate the official Cloudflare plugin and configure it. WP Rocket will automatically enable compatibility.					</div>
+													<a href="#cloudflare" class="wpr-button wpr-button--small wpr-button--icon wpr-button--purple wpr-icon-chevron-right wpr-toggle-button wpr-cloudflareToggleButton" style="display: none;">Modify options</a>
+							</div>
+		</div>
+	</div>
+</fieldset><fieldset class="wpr-fieldsContainer-fieldset">
+	<div class="wpr-field">
+		<div class="wpr-flex">
+			<h4 class="wpr-title3">Sucuri</h4>
+							<div class="wpr-radio wpr-radio--reverse">
+					<input type="checkbox" id="sucury_waf_cache_sync" class="" name="wp_rocket_settings[sucury_waf_cache_sync]" value="1">
+					<label for="sucury_waf_cache_sync" class="">
+						<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+						Add-on status					</label>
+				</div>
+					</div>
+	</div>
+
+	<div class="wpr-field wpr-addon">
+		<div class="wpr-flex">
+			<div class="wpr-addon-logo">
+				<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-sucuri.png" width="152" height="56" alt="">
+			</div>
+			<div class="wpr-addon-text">
+									<div class="wpr-addon-title">
+						Synchronize Sucuri cache with this add-on.					</div>
+													<div class="wpr-field-description">
+						Provide your API key to clear the Sucuri cache when WP Rocket’s cache is cleared.					</div>
+																	<a href="#sucuri" class="wpr-button wpr-button--small wpr-button--icon wpr-button--purple wpr-icon-chevron-right wpr-toggle-button wpr-sucuriToggleButton" style="display: none;">Modify options</a>
+							</div>
+		</div>
+	</div>
+</fieldset></div></div><div id="cloudflare" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1">
+			<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-cloudflare.svg" width="246" height="35" alt="Logo Cloudflare">
+		</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Cloudflare credentials</h3>
+	<a href="https://docs.wp-rocket.me/article/18-using-wp-rocket-with-cloudflare/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cloudflare' &gt; 'Cloudflare credentials'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--text ">
+	<div class="wpr-text">
+				<div class="wpr-flex">
+			<label for="cloudflare_api_key_mask">Global API key:</label>
+			<div class="wpr-field-description">
+				<a href="https://docs.wp-rocket.me/article/18-using-wp-rocket-with-cloudflare/?utm_source=wp_plugin&amp;utm_medium=wp_rocket#add-on" target="_blank">Find your API key</a>			</div>
+		</div>
+				<input type="text" id="cloudflare_api_key_mask" class="" name="wp_rocket_settings[cloudflare_api_key_mask]" value="">
+			</div>
+</div><div class="wpr-field wpr-field--text wpr-field--split">
+	<div class="wpr-text">
+					<label for="cloudflare_email">Account email</label>
+				<input type="text" id="cloudflare_email" class="" name="wp_rocket_settings[cloudflare_email]" value="">
+			</div>
+</div><div class="wpr-field wpr-field--text wpr-field--split">
+	<div class="wpr-text">
+					<label for="cloudflare_zone_id_mask">Zone ID</label>
+				<input type="text" id="cloudflare_zone_id_mask" class="" name="wp_rocket_settings[cloudflare_zone_id_mask]" value="">
+			</div>
+</div>	</fieldset>
+
+	</div><div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Cloudflare settings</h3>
+	<a href="https://docs.wp-rocket.me/article/18-using-wp-rocket-with-cloudflare/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Cloudflare' &gt; 'Cloudflare settings'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--radio ">
+	<div class="wpr-radio">
+		<input type="checkbox" id="cloudflare_devmode" class="" name="wp_rocket_settings[cloudflare_devmode]" value="1">
+		<label for="cloudflare_devmode" class="">
+			<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+			Development mode		</label>
+	</div>
+
+			<div class="wpr-field-description">
+			Temporarily activate development mode on your website. This setting will automatically turn off after 3 hours. <a href="https://support.cloudflare.com/hc/en-us/articles/200168246" target="_blank">Learn more</a>		</div>
+	</div><div class="wpr-field wpr-field--radio ">
+	<div class="wpr-radio">
+		<input type="checkbox" id="cloudflare_auto_settings" class="" name="wp_rocket_settings[cloudflare_auto_settings]" value="1">
+		<label for="cloudflare_auto_settings" class="">
+			<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+			Optimal settings		</label>
+	</div>
+
+			<div class="wpr-field-description">
+			Automatically enhances your Cloudflare configuration for speed, performance grade and compatibility.		</div>
+	</div><div class="wpr-field wpr-field--radio ">
+	<div class="wpr-radio">
+		<input type="checkbox" id="cloudflare_protocol_rewrite" class="" name="wp_rocket_settings[cloudflare_protocol_rewrite]" value="1">
+		<label for="cloudflare_protocol_rewrite" class="">
+			<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+			Relative protocol		</label>
+	</div>
+
+			<div class="wpr-field-description">
+			Should only be used with Cloudflare's flexible SSL feature. URLs of static files (CSS, JS, images) will be rewritten to use // instead of http:// or https://.		</div>
+	</div>	</fieldset>
+
+	</div>	<div class="wpr-optionHeader">
+		<h3 class="wpr-title2">Cloudflare Cache</h3>
+	</div>
+		<div class="wpr-fieldsContainer">
+		<div class="wpr-fieldsContainer-description">
+			Purges cached resources for your website. <a href="https://support.cloudflare.com/hc/en-us/articles/200169246" target="_blank">Learn more</a>		</div><br>
+		<a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_purge_cloudflare&amp;_wp_http_referer=%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket&amp;_wpnonce=0000000000" class="wpr-button wpr-button--icon wpr-button--small wpr-button--purple wpr-icon-trash">
+	
+	Clear all Cloudflare cache files</a>	</div>
+	</div><div id="sucuri" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1">
+			<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-sucuri.png" width="99" height="35" alt="Sucuri">
+		</h2>
+	</div>
+	<div class="wpr-optionHeader ">
+	<h3 class="wpr-title2">Sucuri credentials</h3>
+	<a href="https://docs.wp-rocket.me/article/1120-sucuri-add-on/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-wap-prompt="I need help with 'Sucuri' &gt; 'Sucuri credentials'" data-wpr_track_button="Need Help" data-wpr_track_context="Settings" class="wpr-infoAction wpr-infoAction--help wpr-icon-help">Need Help?</a></div>
+
+<div class="wpr-fieldsContainer ">
+	<div class="wpr-fieldsContainer-description">
+			</div>
+
+	<fieldset class="wpr-fieldsContainer-fieldset">
+		<div class="wpr-field wpr-field--text ">
+	<div class="wpr-text">
+				<div class="wpr-flex">
+			<label for="sucury_waf_api_key">Firewall API key (for plugin), must be in format {32 characters}/{32 characters}:</label>
+			<div class="wpr-field-description">
+				<a href="https://kb.sucuri.net/firewall/Performance/clearing-cache" target="_blank">Find your API key</a>			</div>
+		</div>
+				<input type="text" id="sucury_waf_api_key" class="" name="wp_rocket_settings[sucury_waf_api_key]" value="">
+			</div>
+</div>	</fieldset>
+
+	</div>		<div class="wpr-optionHeader">
+		<h3 class="wpr-title2">Sucuri</h3>
+	</div>
+	<div class="wpr-fieldsContainer">
+		<div class="wpr-fieldsContainer-description">
+			Purges cached resources for your website. <a href="https://kb.sucuri.net/firewall/Performance/clearing-cache" target="_blank">Learn more</a>		</div><br>
+		<a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_purge_sucuri&amp;_wp_http_referer=%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket&amp;_wpnonce=0000000000" class="wpr-button wpr-button--icon wpr-button--small wpr-button--purple wpr-icon-trash">
+	
+	Clear all Sucuri cache files</a>	</div>
+	</div>				<input type="hidden" id="consumer_key" name="wp_rocket_settings[consumer_key]" value="E2EDUMMY"><input type="hidden" id="consumer_email" name="wp_rocket_settings[consumer_email]" value="e2e-licence@example.invalid"><input type="hidden" id="secret_key" name="wp_rocket_settings[secret_key]" value="14cb42c6"><input type="hidden" id="license" name="wp_rocket_settings[license]" value=""><input type="hidden" id="secret_cache_key" name="wp_rocket_settings[secret_cache_key]" value="0000000000"><input type="hidden" id="minify_css_key" name="wp_rocket_settings[minify_css_key]" value="0000000000"><input type="hidden" id="minify_js_key" name="wp_rocket_settings[minify_js_key]" value="0000000000"><input type="hidden" id="version" name="wp_rocket_settings[version]" value="3.24.4"><input type="hidden" id="previous_version" name="wp_rocket_settings[previous_version]" value=""><input type="hidden" id="cloudflare_old_settings" name="wp_rocket_settings[cloudflare_old_settings]" value=""><input type="hidden" id="cache_ssl" name="wp_rocket_settings[cache_ssl]" value="1"><input type="hidden" id="minify_google_fonts" name="wp_rocket_settings[minify_google_fonts]" value="1"><input type="hidden" id="emoji" name="wp_rocket_settings[emoji]" value="1"><input type="hidden" id="remove_unused_css" name="wp_rocket_settings[remove_unused_css]" value="0"><input type="hidden" id="async_css" name="wp_rocket_settings[async_css]" value="0"><input type="hidden" id="cache_mobile" name="wp_rocket_settings[cache_mobile]" value="1"><input type="hidden" id="do_caching_mobile_files" name="wp_rocket_settings[do_caching_mobile_files]" value="1"><input type="hidden" id="minify_concatenate_css" name="wp_rocket_settings[minify_concatenate_css]" value=""><input type="hidden" id="cloudflare_api_key" name="wp_rocket_settings[cloudflare_api_key]" value=""><input type="hidden" id="cloudflare_zone_id" name="wp_rocket_settings[cloudflare_zone_id]" value=""><input type="hidden" id="dns_prefetch" name="wp_rocket_settings[dns_prefetch]" value=""><input type="hidden" id="async_css_mobile" name="wp_rocket_settings[async_css_mobile]" value="1"><input type="hidden" id="cdn_type" name="wp_rocket_settings[cdn_type]" value="rocketcdn"><input type="hidden" id="cdn_state" name="wp_rocket_settings[cdn_state]" value="nothing"><input type="hidden" id="cdn" name="wp_rocket_settings[cdn]" value="">				<input type="submit" class="wpr-button" id="wpr-options-submit" value="Save Changes" style="display: none;">
+			</form>
+			<div id="tools" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-tools">Tools</h2>
+	</div>
+	<div class="wpr-tools">
+		<div class="wpr-tools-col">
+			<div class="wpr-title3 wpr-tools-label wpr-icon-mcp">MCP Server</div>
+			<div class="wpr-field-description">Connect your AI tool to WP Rocket</div>
+		</div>
+		<div class="wpr-tools-col">
+			<a href="https://docs.wp-rocket.me/article/1922-wp-rocket-mcp?utm_source=wp_plugin&amp;utm_medium=wp_rocket" target="_blank" rel="noopener noreferrer" data-beacon-article="6a5a7a2d8609704abe640d81" class="wpr-button wpr-button--icon wpr-button--small wpr-button--purple wpr-icon-chevron-down">
+	
+	How to set up MCP</a>		</div>
+	</div>
+
+	<div class="wpr-tools">
+		<div class="wpr-tools-col">
+			<div class="wpr-title3 wpr-tools-label wpr-icon-export">Export settings</div>
+			<div class="wpr-field-description">Download a backup file of your settings</div>
+		</div>
+		<div class="wpr-tools-col">
+			<a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_export&amp;_wp_http_referer=%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket&amp;_wpnonce=0000000000" class="wpr-button wpr-button--icon wpr-button--small wpr-button--purple wpr-icon-chevron-down">
+	
+	Download settings</a>		</div>
+	</div>
+
+	<form action="https://wordpress.test/wp-admin/admin-post.php" method="POST" enctype="multipart/form-data" class="wpr-tools">
+		<div class="wpr-tools-col">
+			<label for="upload" class="wpr-title3 wpr-tools-label wpr-icon-import">Import settings</label>
+			<div class="wpr-upload">
+				<input type="file" accept=".txt,.json" id="upload" name="import" size="25">
+				<small for="upload" class="wpr-field-description">
+					Choose a file from your computer (maximum size: 2 MB)				</small>
+			</div>
+			<input type="hidden" name="max_file_size" value="2097152">
+			<input type="hidden" name="action" value="rocket_import_settings">
+		</div>
+		<div class="wpr-tools-col">
+			<input type="hidden" id="rocket_import_settings_nonce" name="rocket_import_settings_nonce" value="0000000000"><input type="hidden" name="_wp_http_referer" value="/wp-admin/options-general.php?page=wprocket">			<button type="submit" class="wpr-button wpr-button--icon wpr-button--small wpr-button--purple wpr-icon-chevron-up" value="Upload file and import settings">Upload file and import settings</button>
+		</div>
+	</form>
+	<div class="wpr-tools">
+		<div class="wpr-tools-col">
+			<div class="wpr-title3 wpr-tools-label wpr-icon-rollback">Rollback</div>
+			<div class="wpr-field-description">
+				Has version 3.24.4 caused an issue on your website?				<br><br>
+				You can rollback to the previous major version here.<br>Then send us a support request.			</div>
+		</div>
+		<div class="wpr-tools-col">
+			<a href="https://wordpress.test/wp-admin/admin-post.php?action=rocket_rollback&amp;_wp_http_referer=%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket&amp;_wpnonce=0000000000" class="wpr-button wpr-button--icon wpr-button--small wpr-button--red wpr-icon-refresh">
+	
+	Reinstall version 3.23.5.1</a>		</div>
+	</div>
+
+	<div class="wpr-tools">
+	<div class="wpr-tools-col">
+		<div class="wpr-title3 wpr-tools-label wpr-icon-export">Update Inclusion and Exclusion Lists</div>
+		<div class="wpr-field-description">
+			Compatibility lists are downloaded automatically every week. Click the button if you want to update them manually. <a href="https://docs.wp-rocket.me/article/1716-dynamic-exclusions-and-inclusions/?utm_source=wp_plugin&amp;utm_medium=wp_rocket" data-beacon-article="63234712b0f178684ee3b04a" target="_blank" rel="noopener noreferrer">More info</a>		</div>
+		<div id="wpr-update-exclusion-msg" class="wpr-field-description"></div>
+	</div>
+	<div class="wpr-tools-col">
+		<button id="wpr-update-exclusion-list" class="wpr-button wpr-button--icon wpr-button--small wpr-button--purple wpr-icon-refresh">
+			Update lists		</button>
+	</div>
+</div>
+	<!-- Temporary hide the option. The logger can still be activated by adding the following to the wp-config.php file: define( 'WP_ROCKET_DEBUG', true );
+	<div class="wpr-tools">
+		<div class="wpr-tools-col wpr-radio">
+			<div class="wpr-title3 wpr-tools-label">
+				<input id="debug_enabled" name="wp_rocket_settings[debug_enabled]" value="1" type="checkbox">
+				<label for="debug_enabled">
+					<span data-l10n-active="On" data-l10n-inactive="Off" class="wpr-radio-ui"></span>
+					Debug mode				</label>
+			</div>
+
+			<div class="wpr-field-description">
+				Create a debug log file.			</div>
+		</div>
+		<div class="wpr-tools-col">
+					</div>
+	</div>
+	-->
+</div><div id="tutorials" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-book-open">Tutorials</h2>
+	</div>
+	<div class="wpr-Page-row">
+		<div class="wpr-Page-col">
+		<div class="wpr-optionHeader">
+		<h3 class="wpr-title2">Getting Started</h3>
+	</div>
+	<div class="wpr-field wpr-tutorials-section">
+			<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_7seqacq2ol popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-7seqacq2ol-1"><div id="wistia_92.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">Getting Started with WP Rocket</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_fj42vucf99 popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-fj42vucf99-1"><div id="wistia_78.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">Finding the Best Settings for Your Site</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_z1qxl7s2zn popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-z1qxl7s2zn-1"><div id="wistia_99.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How to Check if WP Rocket is Caching Your Site</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_803tlui8oi popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-803tlui8oi-1"><div id="wistia_113.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How Preloading Works</h4>
+	</div>
+			</div>
+		<div class="wpr-optionHeader">
+		<h3 class="wpr-title2">Passing the Core Web vitals</h3>
+	</div>
+	<div class="wpr-field wpr-tutorials-section">
+			<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_fj7gs031q6 popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-fj7gs031q6-1"><div id="wistia_120.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How to improve LCP with WP Rocket</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_s599wdduu1 popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-s599wdduu1-1"><div id="wistia_141.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How to improve INP with WP Rocket</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_5wrdzcmj90 popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-5wrdzcmj90-1"><div id="wistia_71.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How to improve CLS with WP Rocket</h4>
+	</div>
+			</div>
+		<div class="wpr-optionHeader">
+		<h3 class="wpr-title2">Troubleshooting</h3>
+	</div>
+	<div class="wpr-field wpr-tutorials-section">
+			<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_frwm2xrksl popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-frwm2xrksl-1"><div id="wistia_134.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">Troubleshooting Display Issues with File Optimization</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_95z0cb0yxb popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-95z0cb0yxb-1"><div id="wistia_85.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How to Find the Right JavaScript to Exclude</h4>
+	</div>
+		<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_9m1zg8p5wc popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-9m1zg8p5wc-1"><div id="wistia_127.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">How External Content Slows Your Site</h4>
+	</div>
+			</div>
+		<div class="wpr-optionHeader">
+		<h3 class="wpr-title2">Add-ons</h3>
+	</div>
+	<div class="wpr-field wpr-tutorials-section">
+			<div class="wpr-tutorial-item">
+		<div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><span class="wistia_embed wistia_async_09kolaz9o0 popover=true popoverAnimateThumbnail=true videoFoam=true wistia_embed_initialized" style="display:inline-block;height:100%;position:relative;width:100%" id="wistia-09kolaz9o0-1"><div id="wistia_106.thumb_container" class="wistia_click_to_play" style="position: relative; height: 100px; width: 100px;"></div></span></div></div>
+	<h4 class="wpr-fieldsContainer-description">Set Up the Cloudflare Add-on</h4>
+	</div>
+			</div>
+			</div>
+	</div>
+</div><div id="plugins" class="wpr-Page" style="display: none;">
+	<div class="wpr-sectionHeader">
+		<h2 class="wpr-title1 wpr-icon-book-open">Our plugins</h2>
+	</div>
+	<div class="wpr-fieldsContainer">
+		<div class="wpr-field-description">
+			Beyond WP Rocket, there's a whole family of plugins designed to help you build better, faster, and safer websites. Each one is crafted with our unique blend of expertise, simplicity, and outstanding support.			<br><br>
+			Combine our plugins below to build incredible WordPress websites!		</div>
+	</div>
+						<div class="wpr-optionHeader">
+					<h3 class="wpr-title2">Optimize Performance</h3>
+				</div>
+				<div class="wpr-Page-row wpr-plugins">
+										<div class="wpr-Page-col-half wpr-plugins--box">
+						<div class="wpr-plugins--logo">
+							<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-imagify.svg" alt="Speed Up Your Website With Lighter Images" loading="lazy" style="width: 50%">
+						</div>
+						<div class="wpr-title3">
+							Speed Up Your Website With Lighter Images						</div>
+						<p>
+							Imagify is the easiest WordPress image optimizer. It automatically compresses images, converts them to WebP and AVIF formats, and lets you resize and optimize with just one click!						</p>
+						<div class="wpr-plugins--meta">
+														<a class="wpr-button wpr-button--black" href="https://wordpress.test/wp-admin/admin-post.php?action=install_imagify_from_partner_wp-rocket&amp;_wpnonce=0000000000&amp;_wp_http_referer=http%3A%2F%2Fwordpress.test%2Fwp-admin%2Foptions-general.php%3Fpage%3Dwprocket">
+								Install							</a>
+
+							<a target="_blank" rel="noreferrer" href="https://imagify.io/">
+								Learn More							</a>
+													</div>
+					</div>
+									</div>
+								<div class="wpr-optionHeader">
+					<h3 class="wpr-title2">Boost Traffic</h3>
+				</div>
+				<div class="wpr-Page-row wpr-plugins">
+										<div class="wpr-Page-col-half wpr-plugins--box">
+						<div class="wpr-plugins--logo">
+							<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-rank-math.svg" alt="The Swiss Army Knife of SEO Tools" loading="lazy" style="width: 60%">
+						</div>
+						<div class="wpr-title3">
+							The Swiss Army Knife of SEO Tools						</div>
+						<p>
+							Rank Math SEO is the Best WordPress SEO plugin with the features of many SEO and AI SEO tools in a single package to help multiply your SEO traffic.						</p>
+						<div class="wpr-plugins--meta">
+														<a class="wpr-button wpr-button--black" href="https://wordpress.test/wp-admin/admin-post.php?action=plugin_family_install_seo-by-rank-math&amp;_wpnonce=0000000000&amp;plugin_to_install=seo-by-rank-math%2Frank-math">
+								Install							</a>
+
+							<a target="_blank" rel="noreferrer" href="https://rankmath.com/wordpress/plugin/seo-suite/">
+								Learn More							</a>
+													</div>
+					</div>
+									</div>
+								<div class="wpr-optionHeader">
+					<h3 class="wpr-title2">Protect &amp; Secure</h3>
+				</div>
+				<div class="wpr-Page-row wpr-plugins">
+										<div class="wpr-Page-col-half wpr-plugins--box">
+						<div class="wpr-plugins--logo">
+							<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-backwpup.svg" alt="The Easiest Way to Protect Your Website" loading="lazy" style="width: 60%">
+						</div>
+						<div class="wpr-title3">
+							The Easiest Way to Protect Your Website						</div>
+						<p>
+							BackWPup is the most comprehensive and user-friendly backup &amp; restore plugin for WordPress. Easily schedule automatic backups, securely store and restore with just a few clicks!						</p>
+						<div class="wpr-plugins--meta">
+														<a class="wpr-button wpr-button--black" href="https://wordpress.test/wp-admin/admin-post.php?action=plugin_family_install_backwpup&amp;_wpnonce=0000000000&amp;plugin_to_install=backwpup%2Fbackwpup">
+								Install							</a>
+
+							<a target="_blank" rel="noreferrer" href="https://backwpup.com/">
+								Learn More							</a>
+													</div>
+					</div>
+										<div class="wpr-Page-col-half wpr-plugins--box">
+						<div class="wpr-plugins--logo">
+							<img src="https://wordpress.test/wp-content/plugins/wp-rocket/assets/img/logo-termly.svg" alt="GDPR/CCPA Cookie Consent Banner" loading="lazy" style="width: 50%">
+						</div>
+						<div class="wpr-title3">
+							GDPR/CCPA Cookie Consent Banner						</div>
+						<p>
+							One of the easiest, most comprehensive, and popular cookie consent plugins available. Google Gold Certified Partner to quickly comply with data privacy laws from around the world.						</p>
+						<div class="wpr-plugins--meta">
+														<a class="wpr-button wpr-button--black" href="https://wordpress.test/wp-admin/admin-post.php?action=plugin_family_install_uk-cookie-consent&amp;_wpnonce=0000000000&amp;plugin_to_install=uk-cookie-consent%2Fuk-cookie-consent">
+								Install							</a>
+
+							<a target="_blank" rel="noreferrer" href="https://termly.io/resources/articles/wordpress-cookies-guide/">
+								Learn More							</a>
+													</div>
+					</div>
+									</div>
+					</div>			
+		</section>
+
+			</div>
+
+	<div class="wpr-Popin wpr-Popin-Analytics">
+		<div class="wpr-Popin-header">
+			<h2 class="wpr-title1">Rocket Analytics</h2>
+			<button class="wpr-Popin-close wpr-Popin-Analytics-close wpr-icon-close"></button>
+		</div>
+		<div class="wpr-Popin-content">
+			<p>
+			Below is a detailed view of all data WP Rocket will collect <strong>if granted permission.</strong>			</p>
+			<table class="wp-rocket-data-table widefat striped"><tbody><tr><td class="column-primary"><strong>Server type:</strong></td><td><em>Apache</em></td></tr><tr><td class="column-primary"><strong>PHP version number:</strong></td><td><em>8.3</em></td></tr><tr><td class="column-primary"><strong>WordPress version number:</strong></td><td><em>7.1</em></td></tr><tr><td class="column-primary"><strong>WordPress multisite:</strong></td><td><em>false</em></td></tr><tr><td class="column-primary"><strong>Current theme:</strong></td><td><em>Twenty Twenty-Five</em></td></tr><tr><td class="column-primary"><strong>Current site language:</strong></td><td><em>en</em></td></tr><tr><td class="column-primary"><strong>Active plugins:</strong></td><td><em>Plugin names of all active plugins</em></td></tr><tr><td class="column-primary"><strong>Anonymized WP Rocket settings:</strong></td><td><em>Which WP Rocket settings are active</em></td></tr><tr><td class="column-primary"><strong>Anonymized WP Rocket statistics:</strong></td><td><em>How WP Rocket features function and perform.</em></td></tr><tr><td class="column-primary"><strong>WP Rocket license type</strong></td><td><em></em></td></tr></tbody></table>
+			<div class="wpr-Popin-flex">
+				<p>WP Rocket will never transmit any domain names or email addresses (except for license validation), IP addresses, or third-party API keys.</p>
+				<div>
+					<button class="wpr-button wpr-button--small wpr-button--icon wpr-icon-check wpr-button--blue wpr-rocket-analytics-cta">Activate Rocket analytics</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="wpr-Popin-overlay"></div>
+	</div>
+<div class="clear"></div></div><!-- wpbody-content -->
+<div class="clear"></div></div><!-- wpbody -->
+<div class="clear"></div></div><!-- wpcontent -->
+
