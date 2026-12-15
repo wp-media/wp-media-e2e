@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
+## [1.1.1]
+
+### Fixed
+
+- **BackWPup:** `backup-encrypt` refusals expect the plugin's AES-256-only key check (backwpup-pro
+  `f967030`), which accepts only a 64-hex-character key and otherwise says
+  `Key must be exactly 64 hexadecimal characters (32 bytes) for AES-256!`. A new scenario proves a
+  32-hex-character (AES-128) key is refused and leaves the backup untouched. Plugin builds before
+  that change (release 5.7.9 and earlier) fail these two scenarios.
+
+### Changed
+
+- CI installs the latest npm 12 instead of pinning 12.2.3; `devEngines` still requires ≥ 12.2.3.
+
 ## [1.1.0]
 
 ### Added
@@ -67,5 +81,6 @@ First release: Playwright + Cucumber (`playwright-bdd`) E2E suite.
 - **Reports:** Playwright HTML, Cucumber HTML, Allure; `results.jsonl` stream; report retention.
 - **Orchestrator:** runs cells in loops, posts to Slack and Datator.
 
+[1.1.1]: https://github.com/wp-media/wp-media-e2e/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/wp-media/wp-media-e2e/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/wp-media/wp-media-e2e/releases/tag/v1.0.0
