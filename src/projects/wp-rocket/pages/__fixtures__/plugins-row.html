@@ -1,0 +1,47 @@
+<table><tbody><tr class="active is-uninstallable" data-slug="wp-rocket" data-plugin="wp-rocket/wp-rocket.php"><td class="check-column"><label class="label-covers-full-cell" for="checkbox_ffee7df689abbc03daf0d26b72795dcf"><span class="screen-reader-text">Select WP Rocket</span></label><input type="checkbox" name="checked[]" value="wp-rocket/wp-rocket.php" id="checkbox_ffee7df689abbc03daf0d26b72795dcf"></td><th scope="row" class="plugin-title column-primary" aria-label="WP Rocket"><strong>WP Rocket</strong><div class="row-actions visible"><span class="0"><a href="https://wordpress.test/wp-admin/options-general.php?page=wprocket">Settings</a> | </span><span class="1"><a href="https://wp-rocket.me/faq/?utm_source=wp_plugin&amp;utm_medium=wp_rocket">FAQ</a> | </span><span class="2"><a href="https://docs.wp-rocket.me/?utm_source=wp_plugin&amp;utm_medium=wp_rocket">Docs</a> | </span><span class="3"><a href="https://wp-rocket.me/support/?utm_source=wp_plugin&amp;utm_medium=wp_rocket">Support</a> | </span><span class="deactivate"><a data-micromodal-trigger="wpr-deactivation-modal" href="plugins.php?action=deactivate&amp;plugin=wp-rocket%2Fwp-rocket.php&amp;plugin_status=all&amp;paged=1&amp;s&amp;_wpnonce=0000000000" id="deactivate-wp-rocket" aria-label="Deactivate WP Rocket">Deactivate</a></span></div><button type="button" class="toggle-row"><span class="screen-reader-text">Show more details</span></button></th><td class="column-description desc">
+						<div class="plugin-description"><p>The best WordPress performance plugin.</p></div>
+						<div class="active is-uninstallable second plugin-version-author-uri">Version 3.24.4 | By <a href="https://wp-media.me">WP Media</a> | <a href="https://wp-rocket.me" aria-label="Visit plugin site for WP Rocket">Visit plugin site</a> | <a href="https://wp-rocket.me/changelog/" target="_blank" rel="noopener noreferrer">Changelog</a></div></td><td class="column-auto-updates"><span class="label">Auto-updates disabled</span><div class="notice notice-error notice-alt inline hidden"><p></p></div></td></tr></tbody></table>
+<div class="wpr-modal" id="wpr-deactivation-modal" aria-hidden="true">
+	<div class="wpr-modal-overlay" tabindex="-1" data-micromodal-close="">
+		<div class="wpr-modal-container" role="dialog" aria-modal="true" aria-labelledby="wpr-deactivation-modal-title">
+			<header class="wpr-modal-header">
+				<h2 class="wpr-modal-title" id="wpr-deactivation-modal-title">Facing an issue?</h2>
+			</header>
+			<div>
+				<p>It is not always necessary to deactivate WP Rocket when facing any issues. Most of them can be fixed by deactivating only some options.</p>
+				<p>
+					Our advice? Instead of deactivating WP Rocket, use our <strong>Safe Mode</strong> to quickly disable LazyLoad, File Optimization, and CDN options. Then check to see if your issue is resolved.				</p>
+				<p><strong>Do you want to use our Safe Mode to troubleshoot WP Rocket?</strong></p>
+				<form id="wpr-deactivation-intent-form" method="post" action="
+				https://wordpress.test/wp-admin/admin-post.php?action=rocket_deactivation				">
+					<input name="rest_auth_nonce" type="hidden" value="0000000000					">
+					<ul>
+						<li>
+							<input type="radio" id="safe_mode" value="safe_mode" name="mode" checked="">
+							<label for="safe_mode">
+								Yes, apply "<strong>Safe Mode</strong>"							</label>
+						</li>
+						<li class="wpr-sub-list">
+							<input type="checkbox" id="export_settings" name="export_settings" checked="checked">
+							<label for="export_settings">
+								and export WP Rocket settings <strong>(Recommended as current settings will be deleted)</strong>							</label>
+						</li>
+						<li>
+							<input type="radio" id="deactivate" value="deactivate" name="mode"><label for="deactivate">No, deactivate and snooze this message for</label>
+							<select name="snooze">
+								<option value="1">1 day</option>
+								<option value="7">7 days</option>
+								<option value="30">30 days</option>
+								<option value="0">Forever</option>
+							</select>
+						</li>
+					</ul>
+					<input type="hidden" id="_wpnonce" name="_wpnonce" value="0000000000"><input type="hidden" name="_wp_http_referer" value="/wp-admin/plugins.php">					<div class="wpr-modal-footer">
+						<button aria-label="Close modal" class="wpr-modal-button wpr-modal-cancel" data-micromodal-close="">Cancel</button>
+						<input type="submit" class="wpr-modal-button wpr-modal-confirm" value="Confirm">
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
