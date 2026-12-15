@@ -469,9 +469,11 @@ measured, §1.3):
   Royal Elementor Addons' options. `plugin_family_dismiss_promote_imagify` is not swept: Imagify's
   plugin family writes it too. Not swept by design: `rocket_boxes` user meta, `_rocket_exclude_*` post
   meta, Action Scheduler's tables and options (shared library; its uninstall keeps them).
-- **Open:** its 18 WP-Cron hooks (S6) are not declared: six carry none of its option fragments, and a
-  fragment for them would widen the option sweep too. The phase-6 plan's §6 makes it the first task
-  before porting WP Rocket scenarios.
+- Its 19 WP-Cron hooks (S6; 3.24.4's `$events`, one more than 3.24.1's 18) are declared (`cronHooks`).
+  Six carry none of the family fragments, so each is also an option fragment in full: all are WP
+  Rocket's own names (`action_scheduler_run_queue_rucss` is its runner's hook, not Action Scheduler's
+  `action_scheduler_run_queue`, which the sweep leaves). Proved live on the Apache cell: 38 planted
+  events (two of each hook) were removed before the install, and Action Scheduler's own event stayed.
 - Its folders and the licence file are remove-only residue (`{ path, prepare: false }`): a plain
   `siteResidue` path is also a data directory the Before creates `0777`.
 - **Licence:** must-use plugin `wp-content/mu-plugins/e2e-wp-rocket-licence.php` (three

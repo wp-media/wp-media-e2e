@@ -1167,14 +1167,29 @@ Prerequisite (met 2026-11-17): the [phase-12 plan](phase-12-site-identity-plan.m
 outputs, licence, settling request, deactivation recovery, in-place `.htaccess`/`wp-config.php`
 cleanup, one lifecycle scenario).
 
-First task, before any WP Rocket scenario is ported: declare its WP-Cron hooks in its leftover
-sweep (`cronHooks` in `src/projects/wp-rocket/support/db-residue.ts`; BackWPup's need was V299).
-Its 3.24.1 source lists 18 (`WPRocketUninstall::$events`). Six of them carry none of its
-`optionsContaining` fragments (e.g. `rocket_cache_dir_size_check`,
-`action_scheduler_run_queue_rucss`), and every declared hook must carry one. So first measure on
-a twin what a wider fragment set would also sweep from the options. Then add the fragments, or
-change the rule if a fragment would reach options that are not WP Rocket's. Prove it live: plant
-an event of each hook, then run a `@plugin` scenario.
+First task, before any WP Rocket scenario is ported (done 2026-12-15): declare its WP-Cron hooks in
+its leftover sweep (`cronHooks` in `src/projects/wp-rocket/support/db-residue.ts`; BackWPup's need
+was V299). Its 3.24.4 source lists 19 (`WPRocketUninstall::$events`; 3.24.1 had 18). Six of them
+carry none of the `optionsContaining` family fragments (e.g. `rocket_cache_dir_size_check`,
+`action_scheduler_run_queue_rucss`), and every declared hook must carry one. Each is WP Rocket's own
+name, so each became a fragment in full, which reaches no option but its own. Proved live: planted
+two events of each hook, then ran a `@plugin` scenario: all 38 swept, Action Scheduler's own
+`action_scheduler_run_queue` untouched.
+
+Smoke port (issue #1 on `wp-media/wp-media-e2e`, slice 1 measured 2026-12-15 on the Docker cells, build
+3.24.4 under the dummy licence; the other slices build on it):
+
+- The dummy licence renders the **licensed** settings screen (every tab) and WP Rocket caches pages
+  (`cached@` copy on the second visit). Disabled on the screen, so left alone: Remove Unused CSS, the
+  RocketCDN switches. Nothing needing WP Rocket's servers can be asserted.
+- Enabling every setting is not "all stored on": WP Rocket stores Combine JavaScript off when Delay
+  JavaScript is on, and the database optimization the Database tab's save starts leaves a
+  `rocket_database_optimization_batch_<key>` option when the plugin is deleted before the batch ran.
+- `debug.log` with network: none during the enable-all flow. With external HTTP blocked (a
+  must-use plugin answering `WP_Error`): seven core warnings (`wp_version_check`, `wp_update_*`),
+  none from WP Rocket, no fatal; both pass the `@plugin` gate.
+- `--grep @smoke` also selects the `@noauth` scaffolding feature (3 scenarios); the issue's "smoke
+  run is green" closes with the last slice only.
 
 WP Rocket reuses 6A unchanged and the same recipe: page objects first, then features. Its baseline
 is much larger (`src/features/`, `src/specs/`, `src/support/steps/`, the 921-line `page-utils.ts`,

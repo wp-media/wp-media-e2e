@@ -9,10 +9,7 @@ import type { SiteDbResidue } from "../../../common/wp/db-residue";
  *
  * Not swept, by design: user meta `rocket_boxes` and post meta `_rocket_exclude_*` (the sweep reads
  * no meta); Action Scheduler's tables and options (a library other plugins share, its uninstall keeps
- * them); core rows. Not declared yet: the 18 WP-Cron hooks its uninstall clears (3.24.1's
- * `WPRocketUninstall::$events`): six carry none of the fragments below
- * (`rocket_cache_dir_size_check`, `action_scheduler_run_queue_rucss`, …), and a fragment added for
- * them would widen the option sweep too, unmeasured; a hook without its plugin runs nothing.
+ * them); core rows.
  */
 
 /**
@@ -29,6 +26,11 @@ import type { SiteDbResidue } from "../../../common/wp/db-residue";
  * - `rocket_…`: one fragment per family or name its source reads or writes (`rocket_cname_valid_<md5>`,
  *   `rocket_promo_banner_<user id>`, …); the capabilities' fragments are needed by the capability rule
  *   too, which takes only a capability carrying one of them;
+ * - the six WP-Cron hook names no other fragment covers (`rocket_cache_dir_size_check`,
+ *   `rocket_remove_saas_failed_jobs`, …), in full: a declared hook must carry a fragment, and each
+ *   name is WP Rocket's alone (its own hook, or its own runner's — `action_scheduler_run_queue_rucss`
+ *   is not Action Scheduler's `action_scheduler_run_queue`), so it reaches no option but its own
+ *   (`rocket_remove_saas_failed_jobs_cron_interval`);
  * - `wpr_…`: its tables' rows (`wpr_rocket_cache_version`, `wpr_rucss_used_css_exists`, …) and
  *   transients (`wpr_dynamic_lists*`, `wpr_user_information*`, `wpr_dashboard_seen_<user id>`, …).
  *
@@ -36,11 +38,13 @@ import type { SiteDbResidue } from "../../../common/wp/db-residue";
  * plugin-family code writes it too, and the sweep runs whether WP Rocket is installed or not.
  */
 export const WP_ROCKET_OPTION_FRAGMENTS = [
+  "action_scheduler_run_queue_rucss",
   "wp_rocket_",
   "rocketcdn",
   "donotdeactivaterocket",
   "rocket_analytics_",
   "rocket_ask_for_update",
+  "rocket_cache_dir_size_check",
   "rocket_cdn_",
   "rocket_check_key_errors",
   "rocket_check_licence_",
@@ -48,6 +52,8 @@ export const WP_ROCKET_OPTION_FRAGMENTS = [
   "rocket_cloudflare_",
   "rocket_cname_valid_",
   "rocket_cpcss_",
+  "rocket_cron_deactivate_cloudflare_devmode",
+  "rocket_cron_refresh_trial_customer_data",
   "rocket_critical_css_",
   "rocket_database_optimization_",
   "rocket_divi_notice",
@@ -65,11 +71,13 @@ export const WP_ROCKET_OPTION_FRAGMENTS = [
   "rocket_purge_",
   "rocket_regenerate_critical_css",
   "rocket_remove_unused_css",
+  "rocket_remove_saas_failed_jobs",
   "rocket_renewal_banner_",
   "rocket_rucss_",
   "rocket_saas_",
   "rocket_send_analytics_data",
   "rocket_sitemap_preload_",
+  "rocket_update_dynamic_lists",
   "wpr_above_the_fold",
   "wpr_dashboard_seen_",
   "wpr_dynamic_lists",
@@ -118,9 +126,37 @@ export const WP_ROCKET_ADMIN_CAPABILITIES = [
   "rocket_remove_unused_css",
 ];
 
+/**
+ * The WP-Cron hooks its uninstall clears (`WPRocketUninstall::$events`, 19 at 3.24.4), swept with every
+ * event whatever its arguments: its deactivation clears only some of them, so the rest outlive a
+ * removal that skipped the uninstall. Each is WP Rocket's own, none a core or Action Scheduler hook.
+ */
+export const WP_ROCKET_CRON_HOOKS = [
+  "rocket_purge_time_event",
+  "rocket_database_optimization_time_event",
+  "rocket_cache_dir_size_check",
+  "rocketcdn_check_subscription_status_event",
+  "rocket_cron_deactivate_cloudflare_devmode",
+  "rocket_saas_clean_rows_time_event",
+  "rocket_saas_on_submit_jobs",
+  "rocket_saas_pending_jobs",
+  "rocket_remove_saas_failed_jobs",
+  "rocket_performance_hints_cleanup",
+  "action_scheduler_run_queue_rucss",
+  "rocket_update_dynamic_lists",
+  "rocket_preload_clean_rows_time_event",
+  "rocket_preload_process_pending",
+  "rocket_preload_revert_old_failed_rows",
+  "rocket_cdn_create_request_timeout",
+  "rocket_cdn_create_request_timeout_active",
+  "rocket_cron_refresh_trial_customer_data",
+  "rocket_rucss_delete_duplicate_rows",
+];
+
 /** WP Rocket's `ProductConfig.siteDbResidue`. It registers no role. */
 export const WP_ROCKET_SITE_DB_RESIDUE: SiteDbResidue = {
   optionsContaining: WP_ROCKET_OPTION_FRAGMENTS,
   tables: WP_ROCKET_TABLES,
   capabilities: WP_ROCKET_ADMIN_CAPABILITIES,
+  cronHooks: WP_ROCKET_CRON_HOOKS,
 };
